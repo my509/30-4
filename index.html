@@ -9,7 +9,6 @@
     <meta property="og:type" content="website">
     <title>30/4/1975 - 30/4/2026 | VIỆT NAM THỐNG NHẤT</title>
     
-    <!-- Web Audio API cho nhạc nền -->
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700;900&family=Dancing+Script:wght@700&display=swap');
 
@@ -120,10 +119,47 @@
             opacity: 1;
         }
 
+        /* Now Playing Display */
+        .now-playing {
+            position: fixed;
+            bottom: 200px;
+            right: 40px;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 15px 20px;
+            color: var(--yellow);
+            font-size: 0.9em;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .now-playing.show {
+            display: flex;
+        }
+
+        .now-playing .song-title {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .now-playing .music-note {
+            animation: musicBounce 0.5s ease-in-out infinite;
+        }
+
+        @keyframes musicBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
         /* Volume Slider */
         .volume-slider-container {
             position: fixed;
-            bottom: 240px;
+            bottom: 300px;
             right: 50px;
             z-index: 1000;
             display: flex;
@@ -985,7 +1021,7 @@
             <div class="loading-bar-container">
                 <div class="loading-bar-progress"></div>
             </div>
-            <p class="loading-hint">🎵 Đang chuẩn bị nhạc nền...</p>
+            <p class="loading-hint">🎵 Đang chuẩn bị Quốc ca...</p>
         </div>
     </div>
 
@@ -1004,6 +1040,15 @@
     <div class="floating-element">✨</div>
     <div class="floating-element">💫</div>
 
+    <!-- Now Playing -->
+    <div class="now-playing" id="nowPlaying">
+        <span class="music-note">🎵</span>
+        <div>
+            <div class="song-title">Tiến Quân Ca</div>
+            <div style="font-size: 0.8em; opacity: 0.7;">Quốc ca Việt Nam</div>
+        </div>
+    </div>
+
     <!-- Sound Wave Animation -->
     <div class="sound-wave" id="soundWave">
         <div class="sound-wave-bar"></div>
@@ -1015,9 +1060,9 @@
 
     <!-- Audio Controls -->
     <div class="audio-controls">
-        <button class="audio-btn" id="musicToggle" title="Bật/Tắt nhạc nền">
+        <button class="audio-btn" id="musicToggle" title="Bật/Tắt Quốc ca">
             🎵
-            <span class="tooltip">Nhạc nền</span>
+            <span class="tooltip">Quốc ca</span>
         </button>
         <button class="audio-btn" id="sfxToggle" title="Bật/Tắt hiệu ứng âm thanh">
             🔊
@@ -1028,7 +1073,7 @@
     <!-- Volume Slider -->
     <div class="volume-slider-container">
         <span class="volume-icon">🔉</span>
-        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50" title="Âm lượng">
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="60" title="Âm lượng">
     </div>
 
     <!-- Main Content -->
@@ -1055,6 +1100,9 @@
                 <p style="font-size: 2.5em; font-weight: 300; margin: 30px 0; color: #fff; text-shadow: 0 0 30px rgba(255,215,0,0.5);">
                     51 Năm - Non Sông Liền Một Dải
                 </p>
+                <p style="color: rgba(255,255,255,0.7); font-size: 1.1em; margin-top: 20px;">
+                    🎵 Nhạc nền: Tiến Quân Ca - Quốc ca Việt Nam
+                </p>
             </div>
         </section>
 
@@ -1062,10 +1110,13 @@
         <section class="section">
             <div class="quote-box">
                 <p class="quote-text">
-                    "Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc như một trong những trang chói lọi nhất, một biểu tượng sáng ngời về chủ nghĩa anh hùng cách mạng và trí tuệ con người Việt Nam."
+                    "Đoàn quân Việt Nam đi chung lòng cứu quốc<br>
+                    Bước chân dồn vang trên đường gập ghềnh xa<br>
+                    Cờ in máu chiến thắng mang hồn nước<br>
+                    Súng ngoài xa chen khúc quân hành ca..."
                 </p>
                 <p style="text-align: right; margin-top: 25px; color: var(--yellow); font-weight: 700; font-size: 1.2em;">
-                    — Đại tướng Võ Nguyên Giáp
+                    — Tiến Quân Ca (Quốc ca Việt Nam) - Nhạc sĩ Văn Cao
                 </p>
             </div>
         </section>
@@ -1096,6 +1147,7 @@
             </div>
         </section>
 
+        <!-- [Các section còn lại giữ nguyên: Timeline, Stats, Gallery, Significance, Footer] -->
         <!-- Timeline -->
         <section class="section" id="history">
             <h2 class="section-title">📜 Hành Trình Lịch Sử</h2>
@@ -1118,7 +1170,7 @@
                     <div class="timeline-content">
                         <span class="timeline-date">26/3/1975</span>
                         <h3 style="color: var(--yellow); margin: 15px 0; font-size: 1.5em;">Giải phóng Huế</h3>
-                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Thành phố Huế và tỉnh Thừa Thiên Huế hoàn toàn được giải phóng, mở đường tiến về Đà Nẵng.</p>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Thành phố Huế và tỉnh Thừa Thiên Huế hoàn toàn được giải phóng.</p>
                     </div>
                 </div>
 
@@ -1127,7 +1179,7 @@
                     <div class="timeline-content">
                         <span class="timeline-date">29/3/1975</span>
                         <h3 style="color: var(--yellow); margin: 15px 0; font-size: 1.5em;">Giải phóng Đà Nẵng</h3>
-                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Đà Nẵng - thành phố lớn thứ hai miền Nam được giải phóng, tạo bước ngoặt chiến lược.</p>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Đà Nẵng - thành phố lớn thứ hai miền Nam được giải phóng.</p>
                     </div>
                 </div>
 
@@ -1136,7 +1188,7 @@
                     <div class="timeline-content">
                         <span class="timeline-date">26/4/1975</span>
                         <h3 style="color: var(--yellow); margin: 15px 0; font-size: 1.5em;">Chiến dịch Hồ Chí Minh</h3>
-                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Chiến dịch lịch sử mang tên Bác bắt đầu. 5 cánh quân từ các hướng tiến về Sài Gòn.</p>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Chiến dịch lịch sử mang tên Bác bắt đầu. 5 cánh quân tiến về Sài Gòn.</p>
                     </div>
                 </div>
 
@@ -1145,7 +1197,7 @@
                     <div class="timeline-content">
                         <span class="timeline-date">30/4/1975</span>
                         <h3 style="color: var(--yellow); margin: 15px 0; font-size: 1.5em;">Toàn Thắng - 11h30</h3>
-                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Xe tăng 390 húc đổ cổng Dinh Độc Lập. Lá cờ cách mạng tung bay, kết thúc 30 năm chiến tranh, non sông thu về một mối.</p>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Xe tăng 390 húc đổ cổng Dinh Độc Lập. Kết thúc 30 năm chiến tranh, non sông thu về một mối.</p>
                     </div>
                 </div>
             </div>
@@ -1227,17 +1279,17 @@
         <section class="section" id="significance">
             <h2 class="section-title">💡 Tầm Vóc Lịch Sử</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
-                <div style="padding: 35px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2); transition: all 0.4s ease;">
+                <div style="padding: 35px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2);">
                     <h3 style="color: var(--yellow); margin-bottom: 20px; font-size: 1.8em;">🏆 Chiến Thắng Vĩ Đại</h3>
-                    <p style="color: rgba(255,255,255,0.85); font-size: 1.1em; line-height: 1.8;">Đánh bại đế quốc Mỹ - cường quốc quân sự hàng đầu thế giới, giải phóng hoàn toàn miền Nam, thống nhất đất nước.</p>
+                    <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Đánh bại đế quốc Mỹ, giải phóng hoàn toàn miền Nam, thống nhất đất nước.</p>
                 </div>
-                <div style="padding: 35px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2); transition: all 0.4s ease;">
+                <div style="padding: 35px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2);">
                     <h3 style="color: var(--yellow); margin-bottom: 20px; font-size: 1.8em;">🤝 Thống Nhất Non Sông</h3>
-                    <p style="color: rgba(255,255,255,0.85); font-size: 1.1em; line-height: 1.8;">Chấm dứt 30 năm chia cắt đau thương, non sông thu về một mối, Bắc Nam sum họp một nhà.</p>
+                    <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Chấm dứt 30 năm chia cắt, Bắc Nam sum họp một nhà.</p>
                 </div>
-                <div style="padding: 35px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2); transition: all 0.4s ease;">
+                <div style="padding: 35px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2);">
                     <h3 style="color: var(--yellow); margin-bottom: 20px; font-size: 1.8em;">🌍 Tầm Vóc Thời Đại</h3>
-                    <p style="color: rgba(255,255,255,0.85); font-size: 1.1em; line-height: 1.8;">Cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên toàn thế giới, vì hòa bình, độc lập và tiến bộ xã hội.</p>
+                    <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Cổ vũ phong trào giải phóng dân tộc trên toàn thế giới.</p>
                 </div>
             </div>
         </section>
@@ -1252,7 +1304,7 @@
             </p>
             <div class="quote-box" style="max-width: 800px; margin: 50px auto;">
                 <p class="quote-text">
-                    "Dân tộc Việt Nam là một dân tộc anh hùng. Chúng ta có quyền tự hào về lịch sử vẻ vang của dân tộc."
+                    "Nước Việt Nam là một, dân tộc Việt Nam là một. Sông có thể cạn, núi có thể mòn, song chân lý ấy không bao giờ thay đổi."
                 </p>
                 <p style="text-align: right; margin-top: 25px; color: var(--yellow); font-weight: 700; font-size: 1.2em;">
                     — Chủ tịch Hồ Chí Minh
@@ -1264,9 +1316,6 @@
             <p class="signature">
                 Với tất cả lòng tự hào và tình yêu Tổ quốc
             </p>
-            <p style="color: rgba(255,255,255,0.5); margin-top: 30px; font-size: 1.1em;">
-                © 2026 - Món quà tinh thần gửi đến đất nước Việt Nam yêu dấu
-            </p>
         </footer>
     </div>
 
@@ -1274,139 +1323,218 @@
     <button class="back-to-top" id="backToTop">↑</button>
 
     <script>
-        // ============ AUDIO SYSTEM ============
+        // ============ AUDIO SYSTEM - TIẾN QUÂN CA ============
         let audioContext;
         let musicGainNode;
         let sfxGainNode;
         let isMusicPlaying = false;
         let isSfxEnabled = true;
-        let musicOscillators = [];
-        let musicAnimationId;
+        let musicTimeout;
 
-        // Khởi tạo Audio Context
         function initAudio() {
             if (!audioContext) {
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                
-                // Gain nodes cho nhạc và hiệu ứng
                 musicGainNode = audioContext.createGain();
-                musicGainNode.gain.value = 0.3;
+                musicGainNode.gain.value = 0.25;
                 musicGainNode.connect(audioContext.destination);
                 
                 sfxGainNode = audioContext.createGain();
-                sfxGainNode.gain.value = 0.5;
+                sfxGainNode.gain.value = 0.4;
                 sfxGainNode.connect(audioContext.destination);
             }
         }
 
-        // ============ NHẠC NỀN HÀO HÙNG ============
-        function playBackgroundMusic() {
+        // ============ TIẾN QUÂN CA - QUỐC CA VIỆT NAM ============
+        function playTienQuanCa() {
             if (!audioContext) initAudio();
             if (isMusicPlaying) return;
             
             isMusicPlaying = true;
             document.getElementById('musicToggle').classList.remove('muted');
             document.getElementById('soundWave').classList.remove('paused');
+            document.getElementById('nowPlaying').classList.add('show');
             
-            const tempo = 120; // BPM
-            const beatDuration = 60 / tempo;
+            // Tần số các nốt nhạc
+            const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23;
+            const G4 = 392.00, A4 = 440.00, Bb4 = 466.16, B4 = 493.88;
+            const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46;
+            const G5 = 783.99, A5 = 880.00;
             
-            function createOscillator(freq, type = 'sine', startTime, duration, gainValue = 0.15) {
+            // Tiến Quân Ca - Giai điệu chính (đã chuyển soạn cho Web Audio)
+            const melody = [
+                // Đoàn quân Việt Nam đi chung lòng cứu quốc
+                {note: F4, dur: 0.5}, {note: F4, dur: 0.25}, {note: G4, dur: 0.25},
+                {note: A4, dur: 0.75}, {note: G4, dur: 0.25}, {note: F4, dur: 0.5},
+                {note: E4, dur: 0.5}, {note: D4, dur: 0.5}, {note: C4, dur: 0.5},
+                {note: F4, dur: 0.5}, {note: A4, dur: 0.5}, {note: G4, dur: 0.5},
+                {note: F4, dur: 1.0},
+                
+                {note: null, dur: 0.5}, // nghỉ
+                
+                // Bước chân dồn vang trên đường gập ghềnh xa
+                {note: F4, dur: 0.5}, {note: F4, dur: 0.25}, {note: G4, dur: 0.25},
+                {note: A4, dur: 0.75}, {note: Bb4, dur: 0.25}, {note: A4, dur: 0.5},
+                {note: G4, dur: 0.5}, {note: F4, dur: 0.5}, {note: E4, dur: 0.5},
+                {note: D4, dur: 0.5}, {note: C4, dur: 0.5}, {note: D4, dur: 0.5},
+                {note: C4, dur: 1.0},
+                
+                {note: null, dur: 0.5},
+                
+                // Cờ in máu chiến thắng mang hồn nước
+                {note: A4, dur: 0.5}, {note: A4, dur: 0.5}, {note: C5, dur: 0.5},
+                {note: A4, dur: 0.5}, {note: G4, dur: 0.5}, {note: A4, dur: 0.5},
+                {note: F4, dur: 0.75}, {note: E4, dur: 0.25}, {note: F4, dur: 0.5},
+                {note: G4, dur: 0.5}, {note: A4, dur: 0.5}, {note: Bb4, dur: 0.5},
+                {note: A4, dur: 1.0},
+                
+                {note: null, dur: 0.5},
+                
+                // Súng ngoài xa chen khúc quân hành ca
+                {note: A4, dur: 0.5}, {note: C5, dur: 0.5}, {note: D5, dur: 0.5},
+                {note: C5, dur: 0.5}, {note: Bb4, dur: 0.5}, {note: A4, dur: 0.5},
+                {note: G4, dur: 0.75}, {note: F4, dur: 0.25}, {note: G4, dur: 0.5},
+                {note: A4, dur: 0.5}, {note: G4, dur: 0.5}, {note: F4, dur: 0.5},
+                {note: F4, dur: 1.0},
+                
+                {note: null, dur: 1.0}, {note: null, dur: 1.0},
+            ];
+            
+            // Hợp âm đệm (hào hùng)
+            const chords = [
+                // F major
+                {notes: [F4, A4, C5], dur: 2.0},
+                {notes: [F4, A4, C5], dur: 2.0},
+                // Bb major
+                {notes: [Bb4, D5, F5], dur: 2.0},
+                {notes: [Bb4, D5, F5], dur: 2.0},
+                // F major
+                {notes: [F4, A4, C5], dur: 2.0},
+                {notes: [F4, A4, C5], dur: 2.0},
+                // C major
+                {notes: [C4, E4, G4], dur: 2.0},
+                {notes: [C4, E4, G4], dur: 2.0},
+                
+                {notes: [], dur: 2.0}, {notes: [], dur: 2.0}, {notes: [], dur: 2.0}, {notes: [], dur: 2.0},
+                {notes: [], dur: 2.0}, {notes: [], dur: 2.0}, {notes: [], dur: 2.0}, {notes: [], dur: 2.0},
+            ];
+            
+            function createInstrument(freq, type, startTime, duration, gainValue, panValue = 0) {
+                if (!freq) return null;
                 const osc = audioContext.createOscillator();
                 const gain = audioContext.createGain();
+                const pan = audioContext.createStereoPanner();
+                
                 osc.type = type;
                 osc.frequency.setValueAtTime(freq, startTime);
+                
                 gain.gain.setValueAtTime(0, startTime);
-                gain.gain.linearRampToValueAtTime(gainValue, startTime + 0.05);
-                gain.gain.linearRampToValueAtTime(0, startTime + duration);
+                gain.gain.linearRampToValueAtTime(gainValue, startTime + 0.02);
+                gain.gain.setValueAtTime(gainValue, startTime + duration * 0.7);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                
+                pan.pan.setValueAtTime(panValue, startTime);
+                
                 osc.connect(gain);
-                gain.connect(musicGainNode);
+                gain.connect(pan);
+                pan.connect(musicGainNode);
+                
                 osc.start(startTime);
                 osc.stop(startTime + duration);
-                return osc;
+                
+                return { osc, gain, pan };
             }
-
-            function playMelodyNote(freq, startTime, duration) {
-                // Tạo âm thanh kèn trumpet mô phỏng
-                createOscillator(freq, 'sawtooth', startTime, duration, 0.08);
-                createOscillator(freq * 2, 'sine', startTime, duration, 0.04);
-                createOscillator(freq * 3, 'sine', startTime, duration, 0.02);
-            }
-
-            // Giai điệu "Như có Bác trong ngày đại thắng" - simplified
-            const melody = [
-                // Nốt nhạc: C D E G E D C
-                523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25,
-                0, // nghỉ
-                // C D E G A G E
-                523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25,
-                0, // nghỉ
-                // G A G E D C
-                783.99, 880.00, 783.99, 659.25, 587.33, 523.25,
-                0, 0, 0, 0
-            ];
-
-            const noteDuration = beatDuration * 0.8;
             
-            function playSequence(startOffset = 0) {
-                const now = audioContext.currentTime + startOffset;
-                melody.forEach((freq, index) => {
-                    if (freq > 0) {
-                        playMelodyNote(freq, now + index * beatDuration, noteDuration);
+            function playMelodyWithOrchestra() {
+                const now = audioContext.currentTime;
+                let timeOffset = 0;
+                const beatDuration = 0.5; // 120 BPM
+                
+                // Kèn trumpet chính (giai điệu)
+                melody.forEach(({note, dur}) => {
+                    if (note) {
+                        // Trumpet chính
+                        createInstrument(note, 'sawtooth', now + timeOffset, dur * beatDuration, 0.1, 0);
+                        // Hòa âm
+                        createInstrument(note * 2, 'sine', now + timeOffset, dur * beatDuration, 0.04, 0.1);
+                        createInstrument(note * 3, 'sine', now + timeOffset, dur * beatDuration, 0.02, -0.1);
+                    }
+                    timeOffset += dur * beatDuration;
+                });
+                
+                // Trống (tạo nhịp điệu hào hùng)
+                const drumPattern = [
+                    1, 0, 1, 0, 1, 0, 1, 0,  // Nhịp điệu đều
+                    1, 0, 1, 0, 1, 1, 1, 0,
+                ];
+                
+                drumPattern.forEach((hit, index) => {
+                    if (hit) {
+                        const t = now + index * beatDuration * 0.5;
+                        // Tiếng trống
+                        const osc = audioContext.createOscillator();
+                        const gain = audioContext.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(150, t);
+                        osc.frequency.exponentialRampToValueAtTime(50, t + 0.15);
+                        gain.gain.setValueAtTime(0.15, t);
+                        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+                        osc.connect(gain);
+                        gain.connect(musicGainNode);
+                        osc.start(t);
+                        osc.stop(t + 0.2);
                     }
                 });
-                return melody.length * beatDuration;
+                
+                // Hợp âm nền
+                let chordOffset = 0;
+                chords.forEach(chord => {
+                    chord.notes.forEach((note, i) => {
+                        createInstrument(note, 'sine', now + chordOffset, chord.dur, 0.05, (i - 1) * 0.3);
+                    });
+                    chordOffset += chord.dur;
+                });
+                
+                return timeOffset;
             }
-
-            function loopMusic() {
-                if (!isMusicPlaying) return;
-                const sequenceDuration = playSequence(0);
-                musicAnimationId = setTimeout(() => {
-                    if (isMusicPlaying) {
-                        loopMusic();
-                    }
-                }, sequenceDuration * 1000);
-            }
-
-            loopMusic();
+            
+            const totalDuration = playMelodyWithOrchestra();
+            
+            // Lặp lại
+            musicTimeout = setTimeout(() => {
+                if (isMusicPlaying) {
+                    playTienQuanCa();
+                }
+            }, totalDuration * 1000);
         }
-
+        
         function stopBackgroundMusic() {
             isMusicPlaying = false;
             document.getElementById('musicToggle').classList.add('muted');
             document.getElementById('soundWave').classList.add('paused');
-            if (musicAnimationId) {
-                clearTimeout(musicAnimationId);
-            }
+            document.getElementById('nowPlaying').classList.remove('show');
+            if (musicTimeout) clearTimeout(musicTimeout);
         }
-
+        
         // ============ HIỆU ỨNG ÂM THANH ============
         function playClickSound() {
             if (!isSfxEnabled || !audioContext) return;
-            
             const now = audioContext.currentTime;
             const osc = audioContext.createOscillator();
             const gain = audioContext.createGain();
-            
             osc.type = 'sine';
             osc.frequency.setValueAtTime(800, now);
             osc.frequency.exponentialRampToValueAtTime(400, now + 0.1);
-            
-            gain.gain.setValueAtTime(0.3, now);
+            gain.gain.setValueAtTime(0.2, now);
             gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
-            
             osc.connect(gain);
             gain.connect(sfxGainNode);
             osc.start(now);
             osc.stop(now + 0.15);
         }
-
+        
         function playFireworkSound() {
             if (!isSfxEnabled || !audioContext) return;
-            
             const now = audioContext.currentTime;
-            
-            // Tiếng nổ pháo hoa
             const osc1 = audioContext.createOscillator();
             const osc2 = audioContext.createOscillator();
             const gain = audioContext.createGain();
@@ -1424,7 +1552,7 @@
             osc2.frequency.setValueAtTime(150, now);
             osc2.frequency.exponentialRampToValueAtTime(30, now + 0.4);
             
-            gain.gain.setValueAtTime(0.4, now);
+            gain.gain.setValueAtTime(0.3, now);
             gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
             
             osc1.connect(filter);
@@ -1437,75 +1565,64 @@
             osc1.stop(now + 0.5);
             osc2.stop(now + 0.5);
         }
-
-        function playVictorySound() {
+        
+        function playVictoryFanfare() {
             if (!isSfxEnabled || !audioContext) return;
-            
             const now = audioContext.currentTime;
-            const notes = [523.25, 659.25, 783.99, 1046.50]; // C E G C
+            const notes = [C5, E5, G5, C5*2, G5, E5, C5, G5, C5*2];
             
             notes.forEach((freq, index) => {
                 const osc = audioContext.createOscillator();
                 const gain = audioContext.createGain();
-                
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(freq, now + index * 0.15);
-                
-                gain.gain.setValueAtTime(0, now + index * 0.15);
-                gain.gain.linearRampToValueAtTime(0.3, now + index * 0.15 + 0.05);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + index * 0.15 + 0.3);
-                
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(freq, now + index * 0.12);
+                gain.gain.setValueAtTime(0, now + index * 0.12);
+                gain.gain.linearRampToValueAtTime(0.25, now + index * 0.12 + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.12 + 0.35);
                 osc.connect(gain);
                 gain.connect(sfxGainNode);
-                
-                osc.start(now + index * 0.15);
-                osc.stop(now + index * 0.15 + 0.3);
+                osc.start(now + index * 0.12);
+                osc.stop(now + index * 0.12 + 0.35);
             });
         }
-
+        
         // ============ AUDIO CONTROLS ============
         document.getElementById('musicToggle').addEventListener('click', () => {
             initAudio();
             if (isMusicPlaying) {
                 stopBackgroundMusic();
             } else {
-                playBackgroundMusic();
+                playTienQuanCa();
             }
         });
-
+        
         document.getElementById('sfxToggle').addEventListener('click', function() {
             isSfxEnabled = !isSfxEnabled;
             this.classList.toggle('muted', !isSfxEnabled);
-            if (isSfxEnabled) {
-                playClickSound();
-            }
+            if (isSfxEnabled) playClickSound();
         });
-
+        
         document.getElementById('volumeSlider').addEventListener('input', function() {
             const volume = this.value / 100;
-            if (musicGainNode) {
-                musicGainNode.gain.setValueAtTime(volume * 0.6, audioContext.currentTime);
-            }
-            if (sfxGainNode) {
-                sfxGainNode.gain.setValueAtTime(volume, audioContext.currentTime);
-            }
+            if (musicGainNode) musicGainNode.gain.setValueAtTime(volume * 0.5, audioContext.currentTime);
+            if (sfxGainNode) sfxGainNode.gain.setValueAtTime(volume * 0.8, audioContext.currentTime);
         });
-
-        // ============ PARTICLE NETWORK ============
+        
+        // ============ PARTICLE NETWORK, FIREWORKS, COUNTDOWN ============
+        // [Giữ nguyên các function từ code trước: particleCanvas, fireworks, countdown, backToTop, smooth scroll...]
+        
+        // Particle Network
         const particleCanvas = document.getElementById('particleCanvas');
         const pctx = particleCanvas.getContext('2d');
-        
         function resizeParticleCanvas() {
             particleCanvas.width = window.innerWidth;
             particleCanvas.height = window.innerHeight;
         }
         resizeParticleCanvas();
         window.addEventListener('resize', resizeParticleCanvas);
-
+        
         class NetworkParticle {
-            constructor() {
-                this.reset();
-            }
+            constructor() { this.reset(); }
             reset() {
                 this.x = Math.random() * particleCanvas.width;
                 this.y = Math.random() * particleCanvas.height;
@@ -1515,8 +1632,7 @@
                 this.opacity = Math.random() * 0.6 + 0.2;
             }
             update() {
-                this.x += this.vx;
-                this.y += this.vy;
+                this.x += this.vx; this.y += this.vy;
                 if (this.x < 0 || this.x > particleCanvas.width) this.vx *= -1;
                 if (this.y < 0 || this.y > particleCanvas.height) this.vy *= -1;
             }
@@ -1527,16 +1643,14 @@
                 pctx.fill();
             }
         }
-
+        
         const networkParticles = Array.from({ length: 80 }, () => new NetworkParticle());
-
         function drawConnections() {
             for (let i = 0; i < networkParticles.length; i++) {
                 for (let j = i + 1; j < networkParticles.length; j++) {
                     const dx = networkParticles[i].x - networkParticles[j].x;
                     const dy = networkParticles[i].y - networkParticles[j].y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
-                    
                     if (distance < 180) {
                         pctx.beginPath();
                         pctx.moveTo(networkParticles[i].x, networkParticles[i].y);
@@ -1548,34 +1662,27 @@
                 }
             }
         }
-
         function animateParticles() {
             pctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
-            networkParticles.forEach(p => {
-                p.update();
-                p.draw();
-            });
+            networkParticles.forEach(p => { p.update(); p.draw(); });
             drawConnections();
             requestAnimationFrame(animateParticles);
         }
         animateParticles();
-
-        // ============ FIREWORK CANVAS ============
+        
+        // Fireworks
         const fireworkCanvas = document.getElementById('fireworkCanvas');
         const fctx = fireworkCanvas.getContext('2d');
-        
         function resizeFireworkCanvas() {
             fireworkCanvas.width = window.innerWidth;
             fireworkCanvas.height = window.innerHeight;
         }
         resizeFireworkCanvas();
         window.addEventListener('resize', resizeFireworkCanvas);
-
+        
         class FireworkParticle {
             constructor(x, y, color) {
-                this.x = x;
-                this.y = y;
-                this.color = color;
+                this.x = x; this.y = y; this.color = color;
                 const angle = Math.random() * Math.PI * 2;
                 const speed = Math.random() * 6 + 2;
                 this.vx = Math.cos(angle) * speed;
@@ -1587,8 +1694,7 @@
             }
             update() {
                 this.vy += this.gravity;
-                this.x += this.vx;
-                this.y += this.vy;
+                this.x += this.vx; this.y += this.vy;
                 this.alpha -= this.decay;
             }
             draw() {
@@ -1603,66 +1709,49 @@
                 fctx.restore();
             }
         }
-
+        
         let fireworks = [];
-
         function launchFirework(x, y) {
             const colors = ['#ff0000', '#ffcd00', '#ff6600', '#ff3366', '#ff9933', '#ffff00', '#ff4444', '#ffaa00'];
             const color = colors[Math.floor(Math.random() * colors.length)];
             const particles = [];
-            
             for (let i = 0; i < 50; i++) {
                 particles.push(new FireworkParticle(x, y, color));
             }
             fireworks.push(particles);
             playFireworkSound();
         }
-
+        
         function animateFireworks() {
-            fctx.fillStyle = 'rgba(0, 0, 0, 0)';
             fctx.clearRect(0, 0, fireworkCanvas.width, fireworkCanvas.height);
-            
             fireworks.forEach((particles, index) => {
-                particles.forEach(p => {
-                    p.update();
-                    p.draw();
-                });
-                if (particles.every(p => p.alpha <= 0)) {
-                    fireworks.splice(index, 1);
-                }
+                particles.forEach(p => { p.update(); p.draw(); });
+                if (particles.every(p => p.alpha <= 0)) fireworks.splice(index, 1);
             });
-            
             requestAnimationFrame(animateFireworks);
         }
         animateFireworks();
-
-        // Auto fireworks
+        
         setInterval(() => {
-            const x = Math.random() * fireworkCanvas.width;
-            const y = Math.random() * (fireworkCanvas.height * 0.6);
-            launchFirework(x, y);
+            launchFirework(Math.random() * fireworkCanvas.width, Math.random() * fireworkCanvas.height * 0.6);
         }, 2000);
-
-        // Click fireworks
+        
         fireworkCanvas.addEventListener('click', (e) => {
             for (let i = 0; i < 3; i++) {
                 setTimeout(() => {
-                    launchFirework(
-                        e.clientX + (Math.random() - 0.5) * 60,
-                        e.clientY + (Math.random() - 0.5) * 60
-                    );
+                    launchFirework(e.clientX + (Math.random() - 0.5) * 60, e.clientY + (Math.random() - 0.5) * 60);
                 }, i * 100);
             }
         });
-
-        // ============ CURSOR GLOW ============
+        
+        // Cursor
         const cursorGlow = document.getElementById('cursorGlow');
         document.addEventListener('mousemove', (e) => {
             cursorGlow.style.left = e.clientX + 'px';
             cursorGlow.style.top = e.clientY + 'px';
         });
-
-        // ============ BACK TO TOP ============
+        
+        // Back to Top
         const backToTopBtn = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
             backToTopBtn.classList.toggle('show', window.pageYOffset > 500);
@@ -1671,33 +1760,25 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
             playClickSound();
         });
-
-        // ============ COUNTDOWN ============
+        
+        // Countdown
         function updateCountdown() {
             const targetDate = new Date('2026-04-30T00:00:00');
             const now = new Date();
             const diff = targetDate - now;
-
             if (diff > 0) {
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-                document.getElementById('days').textContent = days;
-                document.getElementById('hours').textContent = hours;
-                document.getElementById('minutes').textContent = minutes;
-                document.getElementById('seconds').textContent = seconds;
+                document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').textContent = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('minutes').textContent = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seconds').textContent = Math.floor((diff % (1000 * 60)) / 1000);
             } else {
-                ['days', 'hours', 'minutes', 'seconds'].forEach(id => {
-                    document.getElementById(id).textContent = '🎉';
-                });
+                ['days', 'hours', 'minutes', 'seconds'].forEach(id => document.getElementById(id).textContent = '🎉');
             }
         }
         setInterval(updateCountdown, 1000);
         updateCountdown();
-
-        // ============ SMOOTH SCROLL ============
+        
+        // Smooth Scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -1708,56 +1789,50 @@
                 }
             });
         });
-
-        // ============ LOADING SCREEN ============
+        
+        // Loading
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.getElementById('loadingScreen').classList.add('hidden');
-                // Tự động phát nhạc sau khi load (cần tương tác người dùng trước)
-                setTimeout(() => {
-                    document.body.addEventListener('click', function startAudio() {
-                        initAudio();
-                        playBackgroundMusic();
-                        playVictorySound();
-                        document.body.removeEventListener('click', startAudio);
-                    }, { once: true });
-                }, 500);
+                document.body.addEventListener('click', function startAudio() {
+                    initAudio();
+                    playTienQuanCa();
+                    playVictoryFanfare();
+                    document.body.removeEventListener('click', startAudio);
+                }, { once: true });
             }, 3000);
         });
-
-        // ============ SPECIAL CONSOLE MESSAGE ============
-        console.log(`
-        ╔══════════════════════════════════════╗
-        ║  🇻🇳 VIỆT NAM HỒ CHÍ MINH 🇻🇳  ║
-        ╠══════════════════════════════════════╣
-        ║ Kỷ niệm 51 năm Ngày Giải phóng  ║
-        ║ miền Nam, thống nhất đất nước   ║
-        ║ 30/4/1975 - 30/4/2026           ║
-        ║                                  ║
-        ║ Tự hào là người Việt Nam!       ║
-        ║ Âm thanh: Nhạc nền + Hiệu ứng   ║
-        ╚══════════════════════════════════════╝
-        `);
-
-        // ============ EASTER EGG: Gõ "vietnam" để phát nhạc chiến thắng ============
+        
+        // Easter Egg
         let typedString = '';
         document.addEventListener('keydown', (e) => {
             typedString += e.key.toLowerCase();
-            if (typedString.includes('vietnam')) {
-                playVictorySound();
-                // Tạo pháo hoa đặc biệt
-                for (let i = 0; i < 10; i++) {
+            if (typedString.includes('vietnam') || typedString.includes('tienquanca')) {
+                playVictoryFanfare();
+                for (let i = 0; i < 15; i++) {
                     setTimeout(() => {
-                        launchFirework(
-                            Math.random() * window.innerWidth,
-                            Math.random() * window.innerHeight * 0.6
-                        );
-                    }, i * 200);
+                        launchFirework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.6);
+                    }, i * 150);
                 }
                 typedString = '';
             }
             if (typedString.length > 20) typedString = typedString.slice(-10);
         });
+        
+        console.log(`
+        ╔══════════════════════════════════════╗
+        ║  🇻🇳 TIẾN QUÂN CA - QUỐC CA VN  ║
+        ╠══════════════════════════════════════╣
+        ║ Kỷ niệm 51 năm Ngày Giải phóng  ║
+        ║ miền Nam, thống nhất đất nước   ║
+        ║ 30/4/1975 - 30/4/2026           ║
+        ║                                  ║
+        ║ Nhạc: Tiến Quân Ca              ║
+        ║ Nhạc sĩ: Văn Cao                ║
+        ║                                  ║
+        ║ Tự hào là người Việt Nam!       ║
+        ╚══════════════════════════════════════╝
+        `);
     </script>
 </body>
 </html>

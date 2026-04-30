@@ -10,48 +10,37 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700;900&family=Dancing+Script:wght@700&display=swap');
 
-        :root {
-            --red: #da251d;
-            --yellow: #ffcd00;
-            --dark-red: #8b0000;
-            --gold: #ffd700;
-            --white: #ffffff;
-            --glass: rgba(255, 255, 255, 0.1);
-            --glass-strong: rgba(255, 255, 255, 0.15);
-            --blur: blur(20px);
-        }
+        :root{--r:#da251d;--y:#ffcd00;--dr:#8b0000;--w:#fff;--g:rgba(255,255,255,0.08);--b:blur(15px)}
 
         *{margin:0;padding:0;box-sizing:border-box}
         html{scroll-behavior:smooth}
         ::-webkit-scrollbar{width:6px}
-        ::-webkit-scrollbar-track{background:var(--dark-red)}
-        ::-webkit-scrollbar-thumb{background:linear-gradient(var(--yellow),var(--gold));border-radius:10px}
+        ::-webkit-scrollbar-track{background:var(--dr)}
+        ::-webkit-scrollbar-thumb{background:linear-gradient(var(--y),#ffd700);border-radius:10px}
 
-        body{
-            font-family:'Montserrat',sans-serif;
-            background:#000;
-            overflow-x:hidden;
-            color:var(--white);
-            line-height:1.6;
-        }
+        body{font-family:'Montserrat',sans-serif;background:#000;overflow-x:hidden;color:var(--w);line-height:1.6}
 
-        .video-background{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2}
+        /* Background */
+        .video-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2}
         .video-bg-overlay{
             position:fixed;top:0;left:0;width:100%;height:100%;
             background:linear-gradient(135deg,rgba(139,0,0,0.7),rgba(218,37,29,0.6),rgba(139,0,0,0.7),rgba(100,0,0,0.8));
-            z-index:-1;animation:gradientShift 10s ease-in-out infinite;
+            z-index:-1;animation:gradShift 10s infinite;
         }
-        @keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        @keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
-        .particle-network{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+        /* Canvas */
+        #particleCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
         #fireworkCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
+        /* Cursor */
         .cursor-glow{
             position:fixed;width:250px;height:250px;border-radius:50%;
             background:radial-gradient(circle,rgba(255,215,0,0.12),transparent 70%);
             pointer-events:none;z-index:0;transform:translate(-50%,-50%);
         }
 
+        /* Main */
         .main-wrapper{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:15px}
 
         /* Loading */
@@ -61,25 +50,25 @@
             transition:all 1s cubic-bezier(0.77,0,0.175,1);
         }
         .loading-screen.hidden{opacity:0;visibility:hidden;transform:scale(1.1)}
-        .loading-logo{font-size:120px;animation:loadPulse 1.5s ease-in-out infinite;filter:drop-shadow(0 0 50px rgba(255,215,0,0.8))}
+        .loading-logo{font-size:120px;animation:loadPulse 1.5s infinite;filter:drop-shadow(0 0 50px rgba(255,215,0,0.8))}
         @keyframes loadPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
         .loading-text{
             font-size:1.8em;font-weight:700;
-            background:linear-gradient(45deg,var(--yellow),#fff,var(--yellow));
+            background:linear-gradient(45deg,var(--y),#fff,var(--y));
             -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-            animation:shimmer 2s linear infinite;margin:10px 0;
+            animation:shimmer 2s infinite;margin:10px 0;
         }
         @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
         .loading-bar{width:250px;height:3px;background:rgba(255,255,255,0.1);border-radius:10px;margin:20px auto 0;overflow:hidden}
         .loading-bar-fill{
-            height:100%;background:linear-gradient(90deg,var(--yellow),#fff,var(--yellow));
-            border-radius:10px;animation:loadBar 2.5s ease-in-out forwards;width:0;
+            height:100%;background:linear-gradient(90deg,var(--y),#fff,var(--y));
+            border-radius:10px;animation:loadBar 2.5s forwards;width:0;
         }
         @keyframes loadBar{0%{width:0}50%{width:70%}100%{width:100%}}
 
-        /* Navigation */
+        /* Nav */
         .navbar{
-            background:var(--glass-strong);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+            background:rgba(255,255,255,0.15);backdrop-filter:var(--b);-webkit-backdrop-filter:var(--b);
             border-radius:20px;padding:10px 25px;margin-bottom:20px;
             border:1px solid rgba(255,255,255,0.15);
             display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
@@ -89,7 +78,7 @@
         @keyframes slideDown{from{transform:translateY(-80px);opacity:0}to{transform:translateY(0);opacity:1}}
         .nav-logo{
             font-size:1.3em;font-weight:900;
-            background:linear-gradient(45deg,var(--yellow),#fff,var(--yellow));
+            background:linear-gradient(45deg,var(--y),#fff,var(--y));
             -webkit-background-clip:text;-webkit-text-fill-color:transparent;
         }
         .nav-links{display:flex;list-style:none;gap:15px;flex-wrap:wrap}
@@ -97,11 +86,11 @@
             text-decoration:none;color:rgba(255,255,255,0.85);font-weight:500;font-size:0.85em;
             transition:all 0.3s;padding:6px 12px;border-radius:15px;
         }
-        .nav-links a:hover{background:rgba(255,255,255,0.15);color:var(--yellow)}
+        .nav-links a:hover{background:rgba(255,255,255,0.15);color:var(--y)}
 
         /* Hero */
         .hero{
-            background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+            background:var(--g);backdrop-filter:var(--b);-webkit-backdrop-filter:var(--b);
             border-radius:25px;padding:50px 25px;text-align:center;margin-bottom:20px;
             border:1px solid rgba(255,255,255,0.15);box-shadow:0 25px 60px rgba(0,0,0,0.4);
             animation:fadeInUp 0.8s ease-out 0.2s both;position:relative;overflow:hidden;
@@ -109,13 +98,13 @@
         .hero::before{
             content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
             background:radial-gradient(circle,rgba(255,215,0,0.08),transparent 70%);
-            animation:rotate 15s linear infinite;
+            animation:rotate 15s infinite;
         }
         @keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
         .hero-content{position:relative;z-index:1}
         .hero-title{
             font-family:'Playfair Display',serif;font-size:3.5em;font-weight:900;
-            background:linear-gradient(45deg,var(--yellow),#fff,var(--yellow),#fff);background-size:200% 200%;
+            background:linear-gradient(45deg,var(--y),#fff,var(--y),#fff);background-size:200% 200%;
             -webkit-background-clip:text;-webkit-text-fill-color:transparent;
             animation:goldenShine 3s infinite;line-height:1.2;
         }
@@ -126,22 +115,22 @@
             border:2px solid rgba(255,215,0,0.4);margin:20px 0;animation:dateGlow 2s infinite;
         }
         @keyframes dateGlow{0%,100%{box-shadow:0 0 25px rgba(255,215,0,0.3)}50%{box-shadow:0 0 50px rgba(255,215,0,0.7)}}
-        .flag-large{font-size:7em;animation:flag3D 3s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 0 40px rgba(255,215,0,0.5))}
+        .flag-large{font-size:7em;animation:flag3D 3s infinite;display:inline-block;filter:drop-shadow(0 0 40px rgba(255,215,0,0.5))}
         @keyframes flag3D{0%,100%{transform:perspective(400px) rotateY(0)}25%{transform:perspective(400px) rotateY(8deg)}75%{transform:perspective(400px) rotateY(-8deg)}}
 
         @keyframes fadeInUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 
-        /* Sections */
+        /* Section */
         .section{
-            background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);
+            background:var(--g);backdrop-filter:var(--b);-webkit-backdrop-filter:var(--b);
             border-radius:25px;padding:35px 30px;margin-bottom:20px;
             border:1px solid rgba(255,255,255,0.12);box-shadow:0 15px 40px rgba(0,0,0,0.3);
-            animation:fadeInUp 0.6s ease-out both;transition:transform 0.3s;
+            animation:fadeInUp 0.6s ease-out both;transition:transform 0.3s;position:relative;
         }
         .section:hover{transform:translateY(-3px)}
         .section-title{
             font-family:'Playfair Display',serif;font-size:2em;
-            background:linear-gradient(45deg,var(--yellow),#fff);
+            background:linear-gradient(45deg,var(--y),#fff);
             -webkit-background-clip:text;-webkit-text-fill-color:transparent;
             margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid rgba(255,215,0,0.25);
         }
@@ -149,8 +138,8 @@
         /* Quote */
         .quote-box{
             background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,255,255,0.03));
-            border-left:3px solid var(--yellow);padding:25px;border-radius:15px;margin:25px 0;
-            position:relative;backdrop-filter:blur(10px);
+            border-left:3px solid var(--y);padding:25px;border-radius:15px;margin:25px 0;
+            backdrop-filter:blur(10px);
         }
         .quote-text{font-family:'Playfair Display',serif;font-size:1.2em;line-height:1.7;font-style:italic;color:#fff}
 
@@ -160,14 +149,14 @@
             text-align:center;padding:20px 10px;background:rgba(255,255,255,0.04);
             border-radius:15px;border:1px solid rgba(255,215,0,0.2);
         }
-        .countdown-number{font-size:2.5em;font-weight:900;color:var(--yellow);text-shadow:0 0 15px rgba(255,215,0,0.4)}
+        .countdown-number{font-size:2.5em;font-weight:900;color:var(--y);text-shadow:0 0 15px rgba(255,215,0,0.4)}
         .countdown-label{font-size:0.8em;color:rgba(255,255,255,0.6);margin-top:5px}
 
         /* Timeline */
         .timeline{position:relative;padding:20px 0}
         .timeline::before{
             content:'';position:absolute;left:50%;transform:translateX(-50%);
-            width:3px;height:100%;background:linear-gradient(180deg,transparent,var(--yellow),var(--yellow),transparent);
+            width:3px;height:100%;background:linear-gradient(180deg,transparent,var(--y),var(--y),transparent);
         }
         .timeline-item{position:relative;margin-bottom:35px;width:50%;padding:0 35px}
         .timeline-item:nth-child(odd){left:0;text-align:right}
@@ -177,13 +166,13 @@
             backdrop-filter:blur(10px);padding:20px;border-radius:15px;
             border:1px solid rgba(255,215,0,0.15);transition:all 0.3s;
         }
-        .timeline-content:hover{transform:translateY(-3px);border-color:var(--yellow)}
+        .timeline-content:hover{transform:translateY(-3px);border-color:var(--y)}
         .timeline-date{
-            display:inline-block;background:var(--yellow);color:var(--dark-red);
+            display:inline-block;background:var(--y);color:var(--dr);
             padding:5px 15px;border-radius:20px;font-weight:700;font-size:0.85em;margin-bottom:8px;
         }
         .timeline-dot{
-            position:absolute;top:18px;width:16px;height:16px;background:var(--yellow);
+            position:absolute;top:18px;width:16px;height:16px;background:var(--y);
             border:3px solid #fff;border-radius:50%;z-index:2;
             box-shadow:0 0 20px rgba(255,215,0,0.6);animation:dotPulse 2s infinite;
         }
@@ -197,10 +186,10 @@
             text-align:center;padding:25px 15px;background:linear-gradient(135deg,rgba(255,215,0,0.1),rgba(255,255,255,0.03));
             border-radius:15px;border:1px solid rgba(255,215,0,0.2);transition:all 0.3s;cursor:pointer;
         }
-        .stat-card:hover{transform:translateY(-5px);border-color:var(--yellow)}
+        .stat-card:hover{transform:translateY(-5px);border-color:var(--y)}
         .stat-number{
             font-size:3em;font-weight:900;
-            background:linear-gradient(45deg,var(--yellow),#fff);
+            background:linear-gradient(45deg,var(--y),#fff);
             -webkit-background-clip:text;-webkit-text-fill-color:transparent;
         }
         .stat-label{color:rgba(255,255,255,0.7);font-size:0.85em;margin-top:5px}
@@ -212,45 +201,53 @@
             border-radius:15px;overflow:hidden;border:1px solid rgba(255,215,0,0.15);
             transition:all 0.4s;cursor:pointer;
         }
-        .gallery-card:hover{transform:translateY(-8px);border-color:var(--yellow)}
+        .gallery-card:hover{transform:translateY(-8px);border-color:var(--y)}
         .gallery-image{
             height:180px;background:linear-gradient(135deg,rgba(218,37,29,0.4),rgba(255,215,0,0.4));
             display:flex;align-items:center;justify-content:center;font-size:4em;
             position:relative;overflow:hidden;
         }
         .gallery-info{padding:18px}
-        .gallery-info h3{color:var(--yellow);font-size:1.2em;margin-bottom:5px}
+        .gallery-info h3{color:var(--y);font-size:1.2em;margin-bottom:5px}
 
-        /* Footer */
-        .footer{
-            background:var(--glass);backdrop-filter:var(--blur);border-radius:25px;
-            padding:40px 25px;text-align:center;border:1px solid rgba(255,255,255,0.12);
-            box-shadow:0 15px 40px rgba(0,0,0,0.3);animation:fadeInUp 0.6s ease-out 0.7s both;
+        /* ============ TRỨNG VÀNG ============ */
+        .golden-egg{
+            position:fixed;z-index:50;cursor:pointer;
+            font-size:2em;animation:eggFloat 2s infinite;
+            transition:all 0.3s;filter:drop-shadow(0 0 15px rgba(255,215,0,0.8));
+            user-select:none;-webkit-tap-highlight-color:transparent;
         }
-        .footer-message{
-            font-family:'Playfair Display',serif;font-size:2.2em;
-            background:linear-gradient(45deg,var(--yellow),#fff,var(--yellow));background-size:200% auto;
-            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-            animation:goldenShine 3s infinite;margin-bottom:20px;
-        }
-        .signature{font-family:'Dancing Script',cursive;font-size:1.5em;color:var(--yellow);margin-top:15px}
+        .golden-egg:hover{transform:scale(1.3)!important;filter:drop-shadow(0 0 30px rgba(255,215,0,1))!important}
+        .golden-egg.found{animation:eggFound 0.6s forwards;pointer-events:none}
+        @keyframes eggFloat{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-8px) rotate(5deg)}75%{transform:translateY(-3px) rotate(-5deg)}}
+        @keyframes eggFound{0%{transform:scale(1);opacity:1}50%{transform:scale(2);opacity:0.5}100%{transform:scale(0);opacity:0}}
 
-        /* Back to Top */
-        .back-to-top{
-            position:fixed;bottom:25px;right:25px;width:45px;height:45px;border-radius:50%;
-            background:rgba(255,215,0,0.2);backdrop-filter:blur(10px);color:var(--yellow);
-            font-size:1.3em;cursor:pointer;border:2px solid rgba(255,215,0,0.4);
-            transition:all 0.3s;z-index:1000;opacity:0;visibility:hidden;
-            display:flex;align-items:center;justify-content:center;
+        /* Egg Counter */
+        .egg-counter{
+            position:fixed;top:20px;right:20px;z-index:101;
+            background:rgba(0,0,0,0.85);backdrop-filter:blur(20px);
+            border:2px solid var(--y);border-radius:20px;
+            padding:10px 18px;display:flex;align-items:center;gap:8px;
+            font-weight:700;color:var(--y);font-size:0.9em;
         }
-        .back-to-top.show{opacity:1;visibility:visible}
-        .back-to-top:hover{background:rgba(255,215,0,0.35);transform:translateY(-3px)}
+        .egg-counter .egg-icon{font-size:1.3em;animation:eggFloat 1s infinite}
+        .egg-counter .count{font-size:1.5em}
 
-        /* ============ EASTER EGG UI ============ */
+        /* Secret Hint */
+        .secret-hint{
+            position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:101;
+            background:rgba(0,0,0,0.85);backdrop-filter:blur(20px);
+            border:2px solid var(--y);border-radius:20px;
+            padding:8px 20px;color:var(--y);font-size:0.85em;font-weight:600;
+            opacity:0;visibility:hidden;transition:all 0.5s;
+        }
+        .secret-hint.show{opacity:1;visibility:visible}
+
+        /* Toast */
         .easter-toast{
             position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);
-            background:rgba(0,0,0,0.9);border:2px solid var(--yellow);
-            color:var(--yellow);padding:20px 30px;border-radius:20px;
+            background:rgba(0,0,0,0.9);border:2px solid var(--y);
+            color:var(--y);padding:20px 30px;border-radius:20px;
             font-size:1.5em;font-weight:900;z-index:10001;
             pointer-events:none;transition:all 0.5s cubic-bezier(0.68,-0.55,0.265,1.55);
             text-align:center;backdrop-filter:blur(20px);
@@ -258,13 +255,81 @@
         .easter-toast.show{transform:translate(-50%,-50%) scale(1)}
         .easter-toast .sub{font-size:0.6em;color:rgba(255,255,255,0.7);font-weight:400;margin-top:5px}
 
-        /* Swipe trail */
-        .swipe-trail{
-            position:fixed;pointer-events:none;z-index:9999;
-            width:10px;height:10px;background:var(--yellow);
-            border-radius:50%;box-shadow:0 0 20px var(--yellow);
-            transition:opacity 0.3s;opacity:0;
+        /* Blessing Modal */
+        .blessing-overlay{
+            position:fixed;top:0;left:0;width:100%;height:100%;
+            background:rgba(0,0,0,0.9);z-index:10002;
+            display:flex;justify-content:center;align-items:center;
+            opacity:0;visibility:hidden;transition:all 0.8s cubic-bezier(0.68,-0.55,0.265,1.55);
         }
+        .blessing-overlay.show{opacity:1;visibility:visible}
+        .blessing-card{
+            background:linear-gradient(135deg,#1a0000,#330000);
+            border:3px solid var(--y);border-radius:30px;
+            padding:50px 40px;text-align:center;max-width:500px;width:90%;
+            box-shadow:0 0 100px rgba(255,215,0,0.5),0 0 200px rgba(255,215,0,0.2);
+            animation:blessingIn 0.8s cubic-bezier(0.68,-0.55,0.265,1.55);
+            position:relative;overflow:hidden;
+        }
+        @keyframes blessingIn{from{transform:scale(0) rotate(-180deg);opacity:0}to{transform:scale(1) rotate(0deg);opacity:1}}
+        .blessing-card::before{
+            content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+            background:radial-gradient(circle,rgba(255,215,0,0.2),transparent 70%);
+            animation:rotate 10s infinite;
+        }
+        .blessing-card *{position:relative;z-index:1}
+        .blessing-eggs{font-size:5em;margin-bottom:20px}
+        .blessing-title{
+            font-family:'Playfair Display',serif;font-size:2.5em;
+            background:linear-gradient(45deg,var(--y),#fff,var(--y));
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            margin-bottom:15px;
+        }
+        .blessing-text{
+            font-size:1.3em;color:#fff;line-height:1.8;margin-bottom:25px;
+            font-family:'Dancing Script',cursive;
+        }
+        .blessing-close{
+            display:inline-block;padding:12px 35px;border-radius:30px;
+            background:var(--y);color:var(--dr);font-weight:900;font-size:1.1em;
+            cursor:pointer;border:none;transition:all 0.3s;
+        }
+        .blessing-close:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(255,215,0,0.7)}
+
+        /* Confetti */
+        .confetti-piece{
+            position:fixed;pointer-events:none;z-index:10003;
+            animation:confettiFall linear forwards;
+        }
+        @keyframes confettiFall{
+            0%{transform:translateY(-100vh) rotate(0deg);opacity:1}
+            100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+        }
+
+        /* Footer */
+        .footer{
+            background:var(--g);backdrop-filter:var(--b);border-radius:25px;
+            padding:40px 25px;text-align:center;border:1px solid rgba(255,255,255,0.12);
+            box-shadow:0 15px 40px rgba(0,0,0,0.3);animation:fadeInUp 0.6s ease-out 0.7s both;
+        }
+        .footer-message{
+            font-family:'Playfair Display',serif;font-size:2.2em;
+            background:linear-gradient(45deg,var(--y),#fff,var(--y));background-size:200% auto;
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+            animation:goldenShine 3s infinite;margin-bottom:20px;
+        }
+        .signature{font-family:'Dancing Script',cursive;font-size:1.5em;color:var(--y);margin-top:15px}
+
+        /* Back to Top */
+        .back-to-top{
+            position:fixed;bottom:25px;right:25px;width:45px;height:45px;border-radius:50%;
+            background:rgba(255,215,0,0.2);backdrop-filter:blur(10px);color:var(--y);
+            font-size:1.3em;cursor:pointer;border:2px solid rgba(255,215,0,0.4);
+            transition:all 0.3s;z-index:1000;opacity:0;visibility:hidden;
+            display:flex;align-items:center;justify-content:center;
+        }
+        .back-to-top.show{opacity:1;visibility:visible}
+        .back-to-top:hover{background:rgba(255,215,0,0.35);transform:translateY(-3px)}
 
         @media(max-width:768px){
             .hero-title{font-size:2.2em}
@@ -273,20 +338,21 @@
             .section{padding:25px 15px}
             .section-title{font-size:1.5em}
             .timeline::before{left:15px}
-            .timeline-item{width:100%;padding-left:45px;padding-right:15px}
+            .timeline-item{width:100%!important;padding-left:45px!important;padding-right:15px!important}
             .timeline-item:nth-child(odd),
-            .timeline-item:nth-child(even){left:0;text-align:left}
-            .timeline-item:nth-child(odd) .timeline-dot,
-            .timeline-item:nth-child(even) .timeline-dot{left:-12px}
-            .countdown-grid{grid-template-columns:repeat(2,1fr)}
-            .stats-grid{grid-template-columns:repeat(2,1fr)}
+            .timeline-item:nth-child(even){left:0!important;text-align:left!important}
+            .timeline-dot{left:-12px!important;right:auto!important}
+            .countdown-grid,.stats-grid{grid-template-columns:repeat(2,1fr)}
             .countdown-number{font-size:2em}
             .stat-number{font-size:2.5em}
+            .gallery-grid{grid-template-columns:1fr}
+            .egg-counter{top:10px;right:10px;font-size:0.75em;padding:8px 12px}
+            .golden-egg{font-size:1.5em}
         }
     </style>
 </head>
 <body>
-    <!-- Loading Screen -->
+    <!-- Loading -->
     <div class="loading-screen" id="loadingScreen">
         <div style="text-align:center">
             <div class="loading-logo">🇻🇳</div>
@@ -295,26 +361,66 @@
         </div>
     </div>
 
-    <!-- Easter Egg Toast -->
-    <div class="easter-toast" id="easterToast">
-        🎉 BÍ MẬT ĐÃ MỞ! 🎉
-        <div class="sub">Pháo hoa đặc biệt đang bắn!</div>
-    </div>
-
-    <div class="video-background"><div class="video-bg-overlay"></div></div>
-    <canvas class="particle-network" id="particleCanvas"></canvas>
+    <!-- Background -->
+    <div class="video-bg"><div class="video-bg-overlay"></div></div>
+    <canvas id="particleCanvas"></canvas>
     <canvas id="fireworkCanvas"></canvas>
     <div class="cursor-glow" id="cursorGlow"></div>
 
+    <!-- Secret Hint -->
+    <div class="secret-hint" id="secretHint">🔍 Gợi ý: Gõ "trungvang" để tìm trứng!</div>
+
+    <!-- Egg Counter -->
+    <div class="egg-counter" id="eggCounter">
+        <span class="egg-icon">🥚</span>
+        <span id="eggCount">0</span>
+        <span>/ 7</span>
+    </div>
+
+    <!-- Toast -->
+    <div class="easter-toast" id="easterToast">
+        🎉 <span id="toastMsg"></span> 🎉
+        <div class="sub" id="toastSub"></div>
+    </div>
+
+    <!-- Blessing Modal -->
+    <div class="blessing-overlay" id="blessingOverlay">
+        <div class="blessing-card">
+            <div class="blessing-eggs">🥚🥚🥚🥚🥚🥚🥚</div>
+            <h2 class="blessing-title">🎉 Chúc Mừng! 🎉</h2>
+            <p class="blessing-text">
+                Bạn đã tìm đủ <strong>7 quả trứng vàng</strong> may mắn!<br><br>
+                🌟 <strong>LỜI CHÚC TỐT LÀNH:</strong> 🌟<br><br>
+                Chúc bạn và gia đình luôn<br>
+                <strong>Mạnh Khỏe - Hạnh Phúc</strong><br>
+                <strong>May Mắn - Thành Công</strong><br>
+                trong cuộc sống!<br><br>
+                🇻🇳 <strong>Việt Nam Hồ Chí Minh Muôn Năm!</strong> 🇻🇳
+            </p>
+            <button class="blessing-close" onclick="closeBlessing()">Đóng Lại</button>
+        </div>
+    </div>
+
+    <!-- 7 Golden Eggs -->
+    <div class="golden-egg" style="top:12%;left:6%;animation-delay:0s" data-egg="1" title="Trứng vàng #1">🥚</div>
+    <div class="golden-egg" style="top:40%;right:4%;animation-delay:0.3s" data-egg="2" title="Trứng vàng #2">🥚</div>
+    <div class="golden-egg" style="bottom:25%;left:12%;animation-delay:0.6s" data-egg="3" title="Trứng vàng #3">🥚</div>
+    <div class="golden-egg" style="top:22%;right:18%;animation-delay:0.9s" data-egg="4" title="Trứng vàng #4">🥚</div>
+    <div class="golden-egg" style="bottom:18%;right:12%;animation-delay:1.2s" data-egg="5" title="Trứng vàng #5">🥚</div>
+    <div class="golden-egg" style="top:55%;left:4%;animation-delay:1.5s" data-egg="6" title="Trứng vàng #6">🥚</div>
+    <div class="golden-egg" style="bottom:42%;left:22%;animation-delay:1.8s" data-egg="7" title="Trứng vàng #7">🥚</div>
+
+    <!-- Main Content -->
     <div class="main-wrapper">
         
-        <!-- Navigation -->
+        <!-- Nav -->
         <nav class="navbar">
             <div class="nav-logo">⭐ 30/4 ⭐</div>
             <ul class="nav-links">
                 <li><a href="#home">Trang Chủ</a></li>
                 <li><a href="#history">Lịch Sử</a></li>
                 <li><a href="#countdown">Đếm Ngược</a></li>
+                <li><a href="#stats">Con Số</a></li>
                 <li><a href="#gallery">Hình Ảnh</a></li>
             </ul>
         </nav>
@@ -326,6 +432,7 @@
                 <h1 class="hero-title">Ngày Thống Nhất Đất Nước</h1>
                 <div class="hero-date">30/4/1975 - 30/4/2026</div>
                 <p style="font-size:1.5em;font-weight:300;margin:15px 0;color:#fff">51 Năm - Non Sông Liền Một Dải</p>
+                <p style="color:rgba(255,215,0,0.7);font-size:0.9em;margin-top:10px">🥚 Tìm 7 quả trứng vàng ẩn quanh trang web để nhận lời chúc!</p>
             </div>
         </section>
 
@@ -333,9 +440,9 @@
         <section class="section">
             <div class="quote-box">
                 <p class="quote-text">
-                    "Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc như một trong những trang chói lọi nhất."
+                    "Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc như một trong những trang chói lọi nhất, một biểu tượng sáng ngời về chủ nghĩa anh hùng cách mạng và trí tuệ con người Việt Nam."
                 </p>
-                <p style="text-align:right;margin-top:15px;color:var(--yellow);font-weight:600">— Đại tướng Võ Nguyên Giáp</p>
+                <p style="text-align:right;margin-top:15px;color:var(--y);font-weight:600">— Đại tướng Võ Nguyên Giáp</p>
             </div>
         </section>
 
@@ -355,16 +462,16 @@
             <h2 class="section-title">📜 Hành Trình Lịch Sử</h2>
             <p style="color:rgba(255,255,255,0.6);margin-bottom:25px;font-size:0.9em">55 ngày đêm thần tốc - táo bạo - bất ngờ - chắc thắng</p>
             <div class="timeline">
-                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">10/3/1975</span><h3 style="color:var(--yellow);margin:8px 0;font-size:1.1em">Chiến dịch Tây Nguyên</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Mở màn Tổng tiến công mùa Xuân 1975. Giải phóng Buôn Ma Thuột.</p></div></div>
-                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">26/3/1975</span><h3 style="color:var(--yellow);margin:8px 0;font-size:1.1em">Giải phóng Huế</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Thành phố Huế và tỉnh Thừa Thiên Huế hoàn toàn được giải phóng.</p></div></div>
-                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">29/3/1975</span><h3 style="color:var(--yellow);margin:8px 0;font-size:1.1em">Giải phóng Đà Nẵng</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Đà Nẵng - thành phố lớn thứ hai miền Nam được giải phóng.</p></div></div>
-                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">26/4/1975</span><h3 style="color:var(--yellow);margin:8px 0;font-size:1.1em">Chiến dịch Hồ Chí Minh</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Chiến dịch lịch sử bắt đầu. 5 cánh quân tiến về Sài Gòn.</p></div></div>
-                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">30/4/1975</span><h3 style="color:var(--yellow);margin:8px 0;font-size:1.1em">Toàn Thắng - 11h30</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Xe tăng 390 húc đổ cổng Dinh Độc Lập. Kết thúc 30 năm chiến tranh.</p></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">10/3/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Chiến dịch Tây Nguyên</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Mở màn Tổng tiến công mùa Xuân 1975. Giải phóng Buôn Ma Thuột.</p></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">26/3/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Giải phóng Huế</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Thành phố Huế và Thừa Thiên Huế hoàn toàn được giải phóng.</p></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">29/3/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Giải phóng Đà Nẵng</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Đà Nẵng - thành phố lớn thứ hai miền Nam được giải phóng.</p></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">26/4/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Chiến dịch Hồ Chí Minh</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Chiến dịch lịch sử bắt đầu. 5 cánh quân tiến về Sài Gòn.</p></div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">30/4/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Toàn Thắng - 11h30</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Xe tăng 390 húc đổ cổng Dinh Độc Lập. Kết thúc 30 năm chiến tranh.</p></div></div>
             </div>
         </section>
 
         <!-- Stats -->
-        <section class="section">
+        <section class="section" id="stats">
             <h2 class="section-title">📊 Những Con Số Vàng</h2>
             <div class="stats-grid">
                 <div class="stat-card"><div class="stat-number">30</div><div class="stat-label">Năm Chiến Tranh</div></div>
@@ -385,13 +492,32 @@
             </div>
         </section>
 
+        <!-- Significance -->
+        <section class="section">
+            <h2 class="section-title">💡 Tầm Vóc Lịch Sử</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px">
+                <div style="padding:20px;background:rgba(255,255,255,0.04);border-radius:15px;border:1px solid rgba(255,215,0,0.15)">
+                    <h3 style="color:var(--y);margin-bottom:10px">🏆 Chiến Thắng</h3>
+                    <p style="color:rgba(255,255,255,0.75);font-size:0.9em">Đánh bại đế quốc Mỹ, giải phóng hoàn toàn miền Nam.</p>
+                </div>
+                <div style="padding:20px;background:rgba(255,255,255,0.04);border-radius:15px;border:1px solid rgba(255,215,0,0.15)">
+                    <h3 style="color:var(--y);margin-bottom:10px">🤝 Thống Nhất</h3>
+                    <p style="color:rgba(255,255,255,0.75);font-size:0.9em">Chấm dứt 30 năm chia cắt, Bắc Nam sum họp một nhà.</p>
+                </div>
+                <div style="padding:20px;background:rgba(255,255,255,0.04);border-radius:15px;border:1px solid rgba(255,215,0,0.15)">
+                    <h3 style="color:var(--y);margin-bottom:10px">🌍 Thời Đại</h3>
+                    <p style="color:rgba(255,255,255,0.75);font-size:0.9em">Cổ vũ phong trào giải phóng dân tộc toàn thế giới.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- Footer -->
         <footer class="footer">
             <div class="footer-message">❤️ Tự Hào Việt Nam ❤️</div>
             <p style="font-size:1.8em;margin:15px 0">🇻🇳 VIỆT NAM HỒ CHÍ MINH MUÔN NĂM 🇻🇳</p>
             <div class="quote-box" style="max-width:600px;margin:20px auto">
                 <p class="quote-text" style="font-size:1em">"Dân tộc Việt Nam là một dân tộc anh hùng. Chúng ta có quyền tự hào về lịch sử vẻ vang của dân tộc."</p>
-                <p style="text-align:right;margin-top:10px;color:var(--yellow);font-weight:600">— Hồ Chí Minh</p>
+                <p style="text-align:right;margin-top:10px;color:var(--y);font-weight:600">— Hồ Chí Minh</p>
             </div>
             <p style="color:rgba(255,255,255,0.6);font-size:0.9em">Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước</p>
             <p class="signature">Với tất cả lòng tự hào và tình yêu Tổ quốc</p>
@@ -401,14 +527,14 @@
     <button class="back-to-top" id="backToTop">↑</button>
 
     <script>
-        // Loading
+        // ============ LOADING ============
         window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loadingScreen').classList.add('hidden')},2500)});
 
-        // Particle Network
+        // ============ PARTICLE NETWORK ============
         const pCanvas=document.getElementById('particleCanvas'),pCtx=pCanvas.getContext('2d');
         function rP(){pCanvas.width=innerWidth;pCanvas.height=innerHeight}
         rP();window.addEventListener('resize',rP);
-        const particles=Array.from({length:80},()=>({x:Math.random()*pCanvas.width,y:Math.random()*pCanvas.height,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,size:Math.random()*2+1,alpha:Math.random()*0.4+0.2}));
+        const particles=Array.from({length:60},()=>({x:Math.random()*pCanvas.width,y:Math.random()*pCanvas.height,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,size:Math.random()*2+1,alpha:Math.random()*0.3+0.15}));
         function aP(){
             pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
             particles.forEach(p=>{
@@ -421,215 +547,179 @@
             for(let i=0;i<particles.length;i++){
                 for(let j=i+1;j<particles.length;j++){
                     const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,dist=Math.sqrt(dx*dx+dy*dy);
-                    if(dist<130){pCtx.beginPath();pCtx.moveTo(particles[i].x,particles[i].y);pCtx.lineTo(particles[j].x,particles[j].y);pCtx.strokeStyle=`rgba(255,215,0,${0.08*(1-dist/130)})`;pCtx.stroke()}
+                    if(dist<120){pCtx.beginPath();pCtx.moveTo(particles[i].x,particles[i].y);pCtx.lineTo(particles[j].x,particles[j].y);pCtx.strokeStyle=`rgba(255,215,0,${0.06*(1-dist/120)})`;pCtx.stroke()}
                 }
             }
             requestAnimationFrame(aP);
         }
         aP();
 
-        // Fireworks
+        // ============ FIREWORKS ============
         const fCanvas=document.getElementById('fireworkCanvas'),fCtx=fCanvas.getContext('2d');
         function rF(){fCanvas.width=innerWidth;fCanvas.height=innerHeight}
         rF();window.addEventListener('resize',rF);
         let fireworks=[];
         class FP{
-            constructor(x,y,c){this.x=x;this.y=y;this.c=c;const a=Math.random()*Math.PI*2,s=Math.random()*4+1.5;this.vx=Math.cos(a)*s;this.vy=Math.sin(a)*s;this.alpha=1;this.decay=Math.random()*0.015+0.01;this.size=Math.random()*2.5+1;this.gravity=0.05}
+            constructor(x,y,c){this.x=x;this.y=y;this.c=c;const a=Math.random()*Math.PI*2,s=Math.random()*3+1;this.vx=Math.cos(a)*s;this.vy=Math.sin(a)*s;this.alpha=1;this.decay=Math.random()*0.015+0.008;this.size=Math.random()*2+0.8;this.gravity=0.04}
             update(){this.vy+=this.gravity;this.x+=this.vx;this.y+=this.vy;this.alpha-=this.decay}
-            draw(){fCtx.save();fCtx.globalAlpha=this.alpha;fCtx.beginPath();fCtx.arc(this.x,this.y,this.size,0,Math.PI*2);fCtx.fillStyle=this.c;fCtx.shadowColor=this.c;fCtx.shadowBlur=8;fCtx.fill();fCtx.restore()}
+            draw(){fCtx.save();fCtx.globalAlpha=this.alpha;fCtx.beginPath();fCtx.arc(this.x,this.y,this.size,0,Math.PI*2);fCtx.fillStyle=this.c;fCtx.shadowColor=this.c;fCtx.shadowBlur=6;fCtx.fill();fCtx.restore()}
         }
-        function launch(x,y){const colors=['#ff0000','#ffcd00','#ff6600','#ff3366','#ffff00','#ff4444','#ffaa00'];const c=colors[Math.floor(Math.random()*colors.length)];fireworks.push(Array.from({length:40},()=>new FP(x,y,c)))}
+        function launch(x,y){const colors=['#ff0000','#ffcd00','#ff6600','#ff3366','#ffff00','#ff4444','#ffaa00'];fireworks.push(Array.from({length:30},()=>new FP(x,y,colors[Math.floor(Math.random()*colors.length)])))}
         function aF(){fCtx.clearRect(0,0,fCanvas.width,fCanvas.height);fireworks=fireworks.filter(fw=>{fw.forEach(p=>{p.update();p.draw()});return fw.some(p=>p.alpha>0)});requestAnimationFrame(aF)}
         aF();
-        setInterval(()=>launch(Math.random()*fCanvas.width,Math.random()*fCanvas.height*0.5),1800);
+        setInterval(()=>launch(Math.random()*fCanvas.width,Math.random()*fCanvas.height*0.5),2000);
 
-        // Cursor
+        // ============ CURSOR ============
         const cursorGlow=document.getElementById('cursorGlow');
         document.addEventListener('mousemove',e=>{cursorGlow.style.left=e.clientX+'px';cursorGlow.style.top=e.clientY+'px'});
 
-        // Back to Top
+        // ============ BACK TO TOP ============
         const btt=document.getElementById('backToTop');
         window.addEventListener('scroll',()=>btt.classList.toggle('show',pageYOffset>400));
         btt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
-        // Countdown
+        // ============ COUNTDOWN ============
         function uC(){const diff=new Date('2026-04-30T00:00:00')-new Date();if(diff>0){document.getElementById('days').textContent=Math.floor(diff/86400000);document.getElementById('hours').textContent=Math.floor((diff%86400000)/3600000);document.getElementById('minutes').textContent=Math.floor((diff%3600000)/60000);document.getElementById('seconds').textContent=Math.floor((diff%60000)/1000)}else['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='🎉')}
         setInterval(uC,1000);uC();
 
-        // Smooth Scroll
-        document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}));
-
-        // ============ EASTER EGGS BÍ MẬT ============
-        
-        // Toast hiển thị
-        function showToast(text, sub) {
-            const toast = document.getElementById('easterToast');
-            toast.innerHTML = `${text}<div class="sub">${sub}</div>`;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2000);
+        // ============ TOAST ============
+        function showToast(msg,sub){
+            const t=document.getElementById('easterToast');
+            document.getElementById('toastMsg').textContent=msg;
+            document.getElementById('toastSub').textContent=sub||'';
+            t.classList.add('show');
+            setTimeout(()=>t.classList.remove('show'),2500);
         }
 
-        // Bắn pháo hoa đặc biệt (nhiều màu, nhiều vị trí)
-        function specialFireworks(count = 15) {
-            for (let i = 0; i < count; i++) {
-                setTimeout(() => {
-                    launch(
-                        Math.random() * innerWidth,
-                        Math.random() * innerHeight * 0.6
-                    );
-                }, i * 80);
+        // ============ 7 QUẢ TRỨNG VÀNG ============
+        let foundEggs=0;
+        const totalEggs=7;
+
+        function playEggSound(){
+            try{
+                const ctx=new(window.AudioContext||window.webkitAudioContext)();
+                const o=ctx.createOscillator(),g=ctx.createGain();
+                o.type='sine';o.frequency.setValueAtTime(800,ctx.currentTime);o.frequency.linearRampToValueAtTime(1200,ctx.currentTime+0.15);
+                g.gain.setValueAtTime(0.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.3);
+                o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime);o.stop(ctx.currentTime+0.3);
+            }catch(e){}
+        }
+
+        document.querySelectorAll('.golden-egg').forEach(egg=>{
+            egg.addEventListener('click',function(e){
+                e.preventDefault();e.stopPropagation();
+                if(this.classList.contains('found'))return;
+                this.classList.add('found');
+                foundEggs++;
+                document.getElementById('eggCount').textContent=foundEggs;
+                playEggSound();
+                const rect=this.getBoundingClientRect();
+                launch(rect.left+20,rect.top+20);
+                if(foundEggs===3)showToast('🔍 Đã tìm thấy 3/7!','Cố lên! Còn 4 quả nữa...');
+                if(foundEggs===5)showToast('🌟 Sắp xong rồi! 5/7','Chỉ còn 2 quả nữa thôi!');
+                if(foundEggs>=totalEggs)setTimeout(()=>showBlessing(),800);
+            });
+        });
+
+        function showBlessing(){
+            document.getElementById('blessingOverlay').classList.add('show');
+            for(let i=0;i<25;i++)setTimeout(()=>launch(Math.random()*innerWidth,Math.random()*innerHeight*0.6),i*80);
+            createConfetti();
+            showToast('🎉 TÌM ĐỦ 7 QUẢ!','Lời chúc tốt lành đang chờ bạn!');
+        }
+
+        function closeBlessing(){
+            document.getElementById('blessingOverlay').classList.remove('show');
+            setTimeout(()=>{
+                foundEggs=0;
+                document.getElementById('eggCount').textContent='0';
+                document.querySelectorAll('.golden-egg').forEach(egg=>egg.classList.remove('found'));
+            },500);
+        }
+
+        function createConfetti(){
+            const colors=['#ff0000','#ffcd00','#ff6600','#ff3366','#ffff00','#ff4444','#ffaa00','#ffd700'];
+            for(let i=0;i<150;i++){
+                const c=document.createElement('div');
+                c.className='confetti-piece';
+                c.style.cssText=`left:${Math.random()*100}%;top:-20px;width:${Math.random()*10+6}px;height:${Math.random()*10+6}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};animation-duration:${Math.random()*3+3}s;animation-delay:${Math.random()*2}s`;
+                document.body.appendChild(c);
+                setTimeout(()=>c.remove(),6000);
             }
         }
 
-        // ===== EASTER EGG 1: Gõ "vietnam" (Máy tính) =====
-        let typed = '';
-        document.addEventListener('keydown', e => {
-            typed += e.key.toLowerCase();
-            if (typed.includes('vietnam')) {
-                showToast('🇻🇳 VIỆT NAM! 🇻🇳', 'Tự hào dân tộc!');
-                specialFireworks(15);
-                typed = '';
+        // ============ SECRET EASTER EGGS ============
+        // Gõ phím
+        let typed='';
+        document.addEventListener('keydown',e=>{
+            typed+=e.key.toLowerCase();
+            if(typed.includes('trungvang')){
+                document.querySelectorAll('.golden-egg:not(.found)').forEach((egg,i)=>setTimeout(()=>egg.click(),i*200));
+                showToast('🥚 TỰ ĐỘNG TÌM TRỨNG!','Đang thu thập tất cả trứng vàng...');
+                typed='';
             }
-            if (typed.includes('30thang4')) {
-                showToast('🎉 30/4 GIẢI PHÓNG! 🎉', 'Non sông liền một dải!');
-                specialFireworks(20);
-                typed = '';
+            if(typed.includes('vietnam')){
+                showToast('🇻🇳 VIỆT NAM!','Tự hào dân tộc!');
+                for(let i=0;i<15;i++)setTimeout(()=>launch(Math.random()*innerWidth,Math.random()*innerHeight*0.5),i*80);
+                typed='';
             }
-            if (typed.length > 25) typed = typed.slice(-15);
+            if(typed.includes('30thang4')){
+                showToast('🎉 30/4 GIẢI PHÓNG!','Non sông liền một dải!');
+                for(let i=0;i<20;i++)setTimeout(()=>launch(Math.random()*innerWidth,Math.random()*innerHeight*0.5),i*60);
+                typed='';
+            }
+            if(typed.length>25)typed=typed.slice(-15);
+            // Hiện hint
+            if(typed.includes('egg')||typed.includes('trung'))document.getElementById('secretHint').classList.add('show');
+            setTimeout(()=>document.getElementById('secretHint').classList.remove('show'),5000);
         });
 
-        // ===== EASTER EGG 2: Vuốt hình ngôi sao 5 cánh (Điện thoại) =====
-        let touchPath = [];
-        let touchStartTime = 0;
-        
-        document.addEventListener('touchstart', e => {
-            touchPath = [{ x: e.touches[0].clientX, y: e.touches[0].clientY }];
-            touchStartTime = Date.now();
-        });
-
-        document.addEventListener('touchmove', e => {
-            if (touchPath.length < 50) {
-                touchPath.push({ x: e.touches[0].clientX, y: e.touches[0].clientY });
-            }
-        });
-
-        document.addEventListener('touchend', () => {
-            const duration = Date.now() - touchStartTime;
-            
-            // Chỉ xử lý nếu vuốt trong 2 giây
-            if (duration > 2000 || touchPath.length < 10) {
-                touchPath = [];
-                return;
-            }
-
-            // Phát hiện hình ngôi sao bằng cách kiểm tra chuyển động zigzag
-            let directionChanges = 0;
-            let prevDirection = null;
-            
-            for (let i = 5; i < touchPath.length; i += 3) {
-                const dx = touchPath[i].x - touchPath[i-5].x;
-                const dy = touchPath[i].y - touchPath[i-5].y;
-                const currentDir = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v';
-                
-                if (prevDirection && currentDir !== prevDirection) {
-                    directionChanges++;
-                }
-                prevDirection = currentDir;
-            }
-
-            // Nếu đổi hướng nhiều lần (vuốt zigzag như ngôi sao)
-            if (directionChanges >= 4) {
-                showToast('⭐ BÍ MẬT MỞ KHÓA! ⭐', 'Bạn đã vẽ ngôi sao!');
-                specialFireworks(20);
-                
-                // Thêm hiệu ứng đặc biệt: pháo hoa hình ngôi sao
-                const cx = touchPath[Math.floor(touchPath.length/2)].x;
-                const cy = touchPath[Math.floor(touchPath.length/2)].y;
-                
-                // Bắn pháo hoa theo hình ngôi sao 5 cánh
-                for (let i = 0; i < 5; i++) {
-                    const angle = (i * Math.PI * 2) / 5 - Math.PI / 2;
-                    const radius = 150;
-                    const x = cx + Math.cos(angle) * radius;
-                    const y = cy + Math.sin(angle) * radius;
-                    
-                    setTimeout(() => launch(x, y), i * 150);
-                }
-            }
-            
-            touchPath = [];
-        });
-
-        // ===== EASTER EGG 3: Chạm 7 lần liên tiếp =====
-        let tapCount = 0;
-        let tapTimer;
-        
-        document.addEventListener('click', e => {
-            // Không tính khi click vào link hoặc button
-            if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') return;
-            
+        // Chạm 5 lần
+        let tapCount=0,tapTimer;
+        document.addEventListener('click',e=>{
+            if(e.target.closest('.golden-egg')||e.target.closest('a')||e.target.closest('button'))return;
             tapCount++;
             clearTimeout(tapTimer);
-            tapTimer = setTimeout(() => { tapCount = 0; }, 1500);
-            
-            if (tapCount === 7) {
-                showToast('🔮 SIÊU BÍ MẬT! 🔮', '7 lần chạm - Điều kỳ diệu!');
-                specialFireworks(25);
-                
-                // Pháo hoa lan tỏa từ trung tâm
-                const cx = innerWidth / 2;
-                const cy = innerHeight / 2;
-                for (let i = 0; i < 8; i++) {
-                    const angle = (i * Math.PI * 2) / 8;
-                    const radius = 200;
-                    setTimeout(() => {
-                        launch(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
-                    }, i * 100);
-                }
-                
-                tapCount = 0;
+            tapTimer=setTimeout(()=>{tapCount=0},1500);
+            if(tapCount===5){
+                showToast('👆 BÍ MẬT CHẠM!','Pháo hoa đặc biệt!');
+                for(let i=0;i<18;i++)setTimeout(()=>launch(Math.random()*innerWidth,Math.random()*innerHeight*0.5),i*70);
+                tapCount=0;
             }
-            
-            // Click thường vẫn bắn 3 pháo hoa
-            if (tapCount < 7) {
-                for (let i = 0; i < 3; i++) {
-                    setTimeout(() => {
-                        launch(e.clientX + (Math.random()-0.5)*40, e.clientY + (Math.random()-0.5)*40);
-                    }, i * 60);
-                }
-            }
+            if(tapCount<5)for(let i=0;i<3;i++)setTimeout(()=>launch(e.clientX+(Math.random()-0.5)*40,e.clientY+(Math.random()-0.5)*40),i*60);
         });
 
-        // ===== EASTER EGG 4: Giữ 3 ngón tay 3 giây (Điện thoại) =====
-        let multiTouchStart = 0;
-        let multiTouchTimer;
-        
-        document.addEventListener('touchstart', e => {
-            if (e.touches.length >= 3) {
-                multiTouchStart = Date.now();
-                multiTouchTimer = setTimeout(() => {
-                    showToast('🖐️ TAM NGUYỆN! 🖐️', '3 ngón - 3 giây - Bí mật!');
-                    specialFireworks(30);
-                }, 3000);
+        // Vuốt hình sao
+        let touchPath=[];
+        document.addEventListener('touchstart',e=>{touchPath=[{x:e.touches[0].clientX,y:e.touches[0].clientY}]});
+        document.addEventListener('touchmove',e=>{if(touchPath.length<50)touchPath.push({x:e.touches[0].clientX,y:e.touches[0].clientY})});
+        document.addEventListener('touchend',()=>{
+            if(touchPath.length<10)return;
+            let changes=0,prev=null;
+            for(let i=5;i<touchPath.length;i+=3){
+                const dx=touchPath[i].x-touchPath[i-5].x,dy=touchPath[i].y-touchPath[i-5].y;
+                const dir=Math.abs(dx)>Math.abs(dy)?'h':'v';
+                if(prev&&dir!==prev)changes++;
+                prev=dir;
             }
+            if(changes>=4){
+                showToast('⭐ NGÔI SAO!','Bạn đã vẽ hình ngôi sao!');
+                const cx=touchPath[Math.floor(touchPath.length/2)].x,cy=touchPath[Math.floor(touchPath.length/2)].y;
+                for(let i=0;i<5;i++){const angle=(i*Math.PI*2)/5-Math.PI/2;setTimeout(()=>launch(cx+Math.cos(angle)*120,cy+Math.sin(angle)*120),i*150)}
+            }
+            touchPath=[];
         });
 
-        document.addEventListener('touchend', () => {
-            clearTimeout(multiTouchTimer);
-        });
-
-        document.addEventListener('touchmove', () => {
-            clearTimeout(multiTouchTimer);
-        });
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}));
 
         console.log(`
-        🇻🇳 30/4/1975 - 30/4/2026 | Tự hào Việt Nam! 🇻🇳
-        
-        🥚 EASTER EGGS BÍ MẬT:
-        ⌨️ Gõ "vietnam" hoặc "30thang4"
-        📱 Vuốt hình ngôi sao 5 cánh
-        👆 Chạm 7 lần liên tiếp
-        🖐️ Giữ 3 ngón tay 3 giây
+        ⭐🇻🇳⭐ FULL VERSION ⭐🇻🇳⭐
+        🥚 7 QUẢ TRỨNG VÀNG - Tìm đủ để nhận lời chúc!
+        ⌨️ Gõ "trungvang" - Tự động tìm trứng
+        ⌨️ Gõ "vietnam" hoặc "30thang4" - Pháo hoa
+        👆 Chạm 5 lần - Bí mật
+        📱 Vuốt hình sao - Siêu bí mật
         `);
     </script>
 </body>

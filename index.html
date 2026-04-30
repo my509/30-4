@@ -3,65 +3,219 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kỷ niệm 30/4 - Ngày Thống Nhất Đất Nước</title>
+    <meta name="description" content="Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước 30/4/1975 - 30/4/2026">
+    <meta name="keywords" content="30/4, giải phóng miền Nam, thống nhất đất nước, 1975, Việt Nam">
+    <meta name="author" content="Người Việt Nam">
+    <title>30/4 - Ngày Thống Nhất Đất Nước | Việt Nam</title>
     <style>
+        :root {
+            --red: #da251d;
+            --yellow: #ffcd00;
+            --dark-red: #8b0000;
+            --gold: #ffd700;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --text: #333333;
+            --shadow: 0 10px 40px rgba(0,0,0,0.15);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #ff0000 0%, #ff4444 50%, #ff6666 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #da251d 0%, #b71c1c 50%, #8b0000 100%);
+            background-attachment: fixed;
             min-height: 100vh;
             overflow-x: hidden;
+            color: var(--text);
+            line-height: 1.6;
         }
 
-        /* Hiệu ứng pháo hoa */
-        .firework {
+        /* Hiệu ứng sao vàng bay */
+        .stars-container {
             position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 1;
+            overflow: hidden;
         }
 
-        .particle {
+        .star {
             position: absolute;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            animation: explode 1s ease-out forwards;
+            color: var(--yellow);
+            font-size: 20px;
+            animation: floatStar linear infinite;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
         }
 
-        @keyframes explode {
+        @keyframes floatStar {
             0% {
-                transform: translate(0, 0) scale(1);
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
                 opacity: 1;
             }
             100% {
-                transform: translate(var(--tx), var(--ty)) scale(0);
+                transform: translateY(-100vh) rotate(720deg) scale(1.5);
                 opacity: 0;
             }
         }
 
-        /* Container chính */
-        .main-container {
-            position: relative;
+        /* Pháo hoa Canvas */
+        #fireworkCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
             z-index: 2;
-            max-width: 1200px;
+        }
+
+        /* Container chính */
+        .main-wrapper {
+            position: relative;
+            z-index: 3;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
 
-        /* Header */
-        .header {
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-red);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-content {
             text-align: center;
-            padding: 40px 20px;
+            color: var(--white);
+        }
+
+        .loading-flag {
+            font-size: 80px;
+            animation: loadingBounce 1s ease-in-out infinite;
+        }
+
+        @keyframes loadingBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            margin: 30px auto 0;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: var(--yellow);
+            border-radius: 10px;
+            animation: loadingProgress 2s ease-in-out;
+            width: 100%;
+        }
+
+        @keyframes loadingProgress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        /* Navigation */
+        .navbar {
             background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 15px 30px;
             margin-bottom: 30px;
-            animation: slideDown 1s ease-out;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            animation: slideDown 0.8s ease-out;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--red);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--red);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--red);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         @keyframes slideDown {
@@ -75,38 +229,93 @@
             }
         }
 
-        .header h1 {
-            color: #ff0000;
-            font-size: 3em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        /* Hero Section */
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+            position: relative;
+            overflow: hidden;
         }
 
-        .header .date {
-            font-size: 2em;
-            color: #333;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ff0000, #ffcc00);
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            color: var(--red);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background: linear-gradient(45deg, var(--red), var(--dark-red));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
-        /* Banner */
-        .banner {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-out 0.3s both;
+        .hero .date-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--red), var(--dark-red));
+            color: var(--white);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 20px 0;
+            box-shadow: 0 8px 25px rgba(218, 37, 29, 0.4);
+            animation: pulse 2s ease-in-out infinite;
         }
 
-        @keyframes fadeIn {
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 25px rgba(218, 37, 29, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 12px 35px rgba(218, 37, 29, 0.6); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.4em;
+            color: #666;
+            margin-top: 20px;
+            font-weight: 300;
+        }
+
+        .flag-large {
+            font-size: 8em;
+            animation: flagWave 3s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes flagWave {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(2deg) scale(1.05); }
+            75% { transform: rotate(-2deg) scale(1.05); }
+        }
+
+        @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(30px);
+                transform: translateY(50px);
             }
             to {
                 opacity: 1;
@@ -114,382 +323,811 @@
             }
         }
 
-        .flag {
-            font-size: 5em;
-            margin: 20px 0;
-            animation: wave 2s ease-in-out infinite;
+        /* Section chung */
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.8s ease-out both;
         }
 
-        @keyframes wave {
-            0%, 100% {
-                transform: rotate(0deg);
-            }
-            50% {
-                transform: rotate(5deg);
-            }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.5s; }
+        .section:nth-child(5) { animation-delay: 0.6s; }
+        .section:nth-child(6) { animation-delay: 0.7s; }
+        .section:nth-child(7) { animation-delay: 0.8s; }
+
+        .section-title {
+            font-size: 2.5em;
+            color: var(--red);
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid var(--yellow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
-        .banner p {
+        .section-subtitle {
+            color: #666;
             font-size: 1.2em;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        /* Quote */
+        .quote-box {
+            background: linear-gradient(135deg, #fff9e6, #fff3cc);
+            border-left: 5px solid var(--yellow);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 30px 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 80px;
+            color: rgba(255, 205, 0, 0.3);
+            line-height: 1;
+            font-family: Georgia, serif;
+        }
+
+        .quote-text {
+            font-size: 1.3em;
             color: #555;
             line-height: 1.8;
-            margin: 15px 0;
+            padding-left: 40px;
         }
 
-        /* Lịch sử */
-        .history-section {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-out 0.6s both;
+        .quote-author {
+            text-align: right;
+            margin-top: 15px;
+            color: var(--red);
+            font-weight: bold;
+            font-size: 1.1em;
         }
 
-        .history-section h2 {
-            color: #ff0000;
-            margin-bottom: 20px;
-            font-size: 2em;
-            border-bottom: 3px solid #ff0000;
-            padding-bottom: 10px;
-        }
-
+        /* Timeline cải tiến */
         .timeline {
             position: relative;
-            padding-left: 30px;
+            padding: 30px 0;
         }
 
         .timeline::before {
             content: '';
             position: absolute;
-            left: 0;
+            left: 50%;
             top: 0;
             bottom: 0;
             width: 4px;
-            background: linear-gradient(to bottom, #ff0000, #ffcc00);
+            background: linear-gradient(to bottom, var(--red), var(--yellow), var(--red));
+            transform: translateX(-50%);
         }
 
         .timeline-item {
             position: relative;
-            margin-bottom: 25px;
-            padding-left: 20px;
+            margin-bottom: 50px;
+            width: 50%;
+            padding: 0 40px;
         }
 
-        .timeline-item::before {
-            content: '★';
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .timeline-dot {
             position: absolute;
-            left: -39px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--yellow);
+            border: 4px solid var(--red);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -14px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -14px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                left: 0;
+                text-align: left;
+            }
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: -14px;
+            }
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--red), var(--yellow));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-image::after {
+            content: '';
+            position: absolute;
             top: 0;
-            color: #ff0000;
-            font-size: 1.5em;
-            animation: pulse 2s ease-in-out infinite;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.2) 50%);
         }
 
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.3);
-            }
+        .gallery-info {
+            padding: 20px;
         }
 
-        .timeline-item h3 {
-            color: #333;
-            margin-bottom: 5px;
+        .gallery-info h3 {
+            color: var(--red);
+            margin-bottom: 10px;
         }
 
-        .timeline-item p {
+        .gallery-info p {
             color: #666;
             line-height: 1.6;
         }
 
-        /* Gallery */
-        .gallery {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-out 0.9s both;
-        }
-
-        .gallery h2 {
-            color: #ff0000;
-            margin-bottom: 20px;
-            font-size: 2em;
-            border-bottom: 3px solid #ff0000;
-            padding-bottom: 10px;
-        }
-
-        .image-grid {
+        /* Thống kê */
+        .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
         }
 
-        .image-card {
-            background: linear-gradient(135deg, #ffcccc 0%, #ff9999 100%);
-            border-radius: 10px;
-            padding: 20px;
+        .stat-card {
             text-align: center;
-            transition: transform 0.3s ease;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--red), var(--dark-red));
+            color: var(--white);
+            border-radius: 15px;
+            transition: var(--transition);
         }
 
-        .image-card:hover {
+        .stat-card:hover {
             transform: scale(1.05);
         }
 
-        .image-placeholder {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(45deg, #ff0000, #ffcc00);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .stat-number {
             font-size: 3em;
-            color: white;
-            margin-bottom: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
         }
 
         /* Footer */
         .footer {
             background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             border-radius: 20px;
-            padding: 30px;
+            padding: 50px 40px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 1s ease-out 1.2s both;
+            box-shadow: var(--shadow);
+            animation: fadeInUp 0.8s ease-out 0.9s both;
         }
 
-        .footer p {
-            color: #666;
-            font-size: 1.1em;
-            line-height: 1.8;
+        .footer-message {
+            font-size: 2em;
+            color: var(--red);
+            margin-bottom: 20px;
         }
 
-        .heart {
-            color: #ff0000;
-            animation: heartbeat 1.5s ease-in-out infinite;
+        .footer .heart {
             display: inline-block;
+            color: var(--red);
+            animation: heartbeat 1.5s ease-in-out infinite;
         }
 
         @keyframes heartbeat {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.2);
-            }
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.2); }
+            60% { transform: scale(1); }
         }
 
-        /* Quote */
-        .quote {
-            font-style: italic;
-            color: #ff0000;
-            font-size: 1.3em;
-            margin: 20px 0;
-            padding: 20px;
-            border-left: 4px solid #ffcc00;
-            background: rgba(255, 204, 0, 0.1);
+        .footer-signature {
+            margin-top: 20px;
+            color: #999;
+            font-size: 0.9em;
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2em;
-            }
-
-            .header .date {
-                font-size: 1.5em;
-            }
-
-            .image-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Nút về đầu trang */
+        /* Back to top */
         .back-to-top {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #ff0000;
-            color: white;
-            width: 50px;
-            height: 50px;
+            bottom: 30px;
+            right: 30px;
+            background: var(--red);
+            color: var(--white);
+            width: 55px;
+            height: 55px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5em;
+            font-size: 1.8em;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(218, 37, 29, 0.4);
+            transition: var(--transition);
             z-index: 1000;
             border: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
         }
 
         .back-to-top:hover {
-            background: #cc0000;
+            background: var(--dark-red);
             transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(218, 37, 29, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.2em;
+            }
+            .hero .date-badge {
+                font-size: 1.3em;
+                padding: 12px 30px;
+            }
+            .flag-large {
+                font-size: 5em;
+            }
+            .section {
+                padding: 30px 20px;
+            }
+            .section-title {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 40px 20px;
+            }
+            .hero h1 {
+                font-size: 1.8em;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hiệu ứng đặc biệt cho ngày đặc biệt */
+        .special-badge {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--red);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
         }
     </style>
 </head>
 <body>
-    <!-- Canvas cho pháo hoa -->
-    <canvas class="firework" id="fireworkCanvas"></canvas>
-
-    <!-- Container chính -->
-    <div class="main-container">
-        <!-- Header -->
-        <div class="header">
-            <h1>🇻🇳 Kỷ Niệm Ngày 30/4 🇻🇳</h1>
-            <div class="date">30/4/1975 - 30/4/2026</div>
-            <p style="color: #666; margin-top: 10px;">Ngày Giải Phóng Miền Nam - Thống Nhất Đất Nước</p>
-        </div>
-
-        <!-- Banner -->
-        <div class="banner">
-            <div class="flag">🇻🇳</div>
-            <h2 style="color: #ff0000; font-size: 2em;">Đại Thắng Mùa Xuân 1975</h2>
-            <p>
-                Cách đây 51 năm, vào lúc 11 giờ 30 phút ngày 30 tháng 4 năm 1975, lá cờ cách mạng tung bay trên nóc Dinh Độc Lập, đánh dấu sự toàn thắng của chiến dịch Hồ Chí Minh lịch sử. Miền Nam hoàn toàn giải phóng, non sông thu về một mối.
-            </p>
-            <div class="quote">
-                "Thắng lợi của nhân dân ta trong cuộc kháng chiến chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc như một trong những trang chói lọi nhất." - Đại tướng Võ Nguyên Giáp
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-flag">🇻🇳</div>
+            <h2 style="margin-top: 20px;">Đang tải...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
             </div>
-        </div>
-
-        <!-- Lịch sử -->
-        <div class="history-section">
-            <h2>📜 Những Mốc Son Lịch Sử</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <h3>10/3/1975</h3>
-                    <p>Chiến dịch Tây Nguyên mở màn, quân ta tiến công Buôn Ma Thuột.</p>
-                </div>
-                <div class="timeline-item">
-                    <h3>26/3/1975</h3>
-                    <p>Giải phóng thành phố Huế và tỉnh Thừa Thiên Huế.</p>
-                </div>
-                <div class="timeline-item">
-                    <h3>29/3/1975</h3>
-                    <p>Đà Nẵng được giải phóng.</p>
-                </div>
-                <div class="timeline-item">
-                    <h3>26/4/1975</h3>
-                    <p>Chiến dịch Hồ Chí Minh bắt đầu.</p>
-                </div>
-                <div class="timeline-item">
-                    <h3>30/4/1975</h3>
-                    <p><strong>11 giờ 30 phút:</strong> Lá cờ cách mạng tung bay trên nóc Dinh Độc Lập, kết thúc chiến dịch Hồ Chí Minh toàn thắng.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Gallery -->
-        <div class="gallery">
-            <h2>🖼️ Hình Ảnh Lịch Sử</h2>
-            <div class="image-grid">
-                <div class="image-card">
-                    <div class="image-placeholder">🏛️</div>
-                    <h3>Dinh Độc Lập</h3>
-                    <p>Xe tăng quân giải phóng tiến vào Dinh Độc Lập ngày 30/4/1975</p>
-                </div>
-                <div class="image-card">
-                    <div class="image-placeholder">🚁</div>
-                    <h3>Sài Gòn Giải Phóng</h3>
-                    <p>Không khí chiến thắng trên đường phố Sài Gòn</p>
-                </div>
-                <div class="image-card">
-                    <div class="image-placeholder">🎉</div>
-                    <h3>Niềm Vui Chiến Thắng</h3>
-                    <p>Nhân dân cả nước hân hoan chào đón hòa bình</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <p>
-                <span class="heart">❤️</span> 
-                Tự hào là người Việt Nam 
-                <span class="heart">❤️</span>
-            </p>
-            <p style="font-size: 1.5em; margin: 15px 0;">
-                🇻🇳 VIỆT NAM HỒ CHÍ MINH MUÔN NĂM 🇻🇳
-            </p>
-            <p style="color: #999; font-size: 0.9em;">
-                © 2026 - Website kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước
-            </p>
-            <p style="color: #999; font-size: 0.9em;">
-                Thiết kế với lòng tự hào dân tộc
-            </p>
         </div>
     </div>
 
-    <!-- Nút về đầu trang -->
-    <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <!-- Stars Background -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Firework Canvas -->
+    <canvas id="fireworkCanvas"></canvas>
+
+    <!-- Main Content -->
+    <div class="main-wrapper" id="mainContent">
+        
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-logo">
+                🇻🇳 30/4
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Trang Chủ</a></li>
+                <li><a href="#history">Lịch Sử</a></li>
+                <li><a href="#gallery">Hình Ảnh</a></li>
+                <li><a href="#significance">Ý Nghĩa</a></li>
+                <li><a href="#footer">Liên Hệ</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="flag-large">🇻🇳</div>
+                <h1>Kỷ Niệm Ngày Thống Nhất Đất Nước</h1>
+                <div class="date-badge">30/4/1975 - 30/4/2026</div>
+                <p style="font-size: 1.5em; color: #555; margin: 20px 0;">
+                    51 Năm - Non Sông Liền Một Dải
+                </p>
+                <div class="special-badge">
+                    ⭐ Ngày Hội Lớn Của Dân Tộc ⭐
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Section -->
+        <section class="section">
+            <div class="quote-box">
+                <p class="quote-text">
+                    "Thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước là thắng lợi của đường lối chính trị, quân sự độc lập, tự chủ, đúng đắn, sáng tạo của Đảng ta; là thắng lợi của sức mạnh đại đoàn kết toàn dân tộc; là thắng lợi của ý chí 'Không có gì quý hơn độc lập, tự do'."
+                </p>
+                <p class="quote-author">— Đại tướng Võ Nguyên Giáp</p>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="section" id="history">
+            <h2 class="section-title">📜 Những Mốc Son Lịch Sử</h2>
+            <p class="section-subtitle">Hành trình 55 ngày đêm thần tốc - táo bạo - bất ngờ - chắc thắng</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">4/3/1975</span>
+                        <h3>Chiến dịch Tây Nguyên</h3>
+                        <p>Mở màn cuộc Tổng tiến công và nổi dậy mùa Xuân 1975. Quân ta tiến công Buôn Ma Thuột, giành thắng lợi quan trọng.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">26/3/1975</span>
+                        <h3>Giải phóng Huế</h3>
+                        <p>Thành phố Huế và tỉnh Thừa Thiên Huế hoàn toàn được giải phóng, mở đường tiến về Đà Nẵng.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">29/3/1975</span>
+                        <h3>Giải phóng Đà Nẵng</h3>
+                        <p>Đà Nẵng - thành phố lớn thứ hai ở miền Nam được giải phóng, tạo bước ngoặt chiến lược.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">26/4/1975</span>
+                        <h3>Chiến dịch Hồ Chí Minh</h3>
+                        <p>Chiến dịch lịch sử mang tên Bác bắt đầu. 5 cánh quân từ các hướng tiến về Sài Gòn.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">30/4/1975</span>
+                        <h3>Toàn Thắng</h3>
+                        <p><strong>11 giờ 30 phút:</strong> Xe tăng quân giải phóng húc đổ cổng Dinh Độc Lập. Lá cờ cách mạng tung bay, kết thúc 30 năm chiến tranh.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="section">
+            <h2 class="section-title">📊 Những Con Số Lịch Sử</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">30</div>
+                    <div class="stat-label">Năm chiến tranh</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">55</div>
+                    <div class="stat-label">Ngày đêm Tổng tiến công</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Cánh quân tiến về Sài Gòn</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">51</div>
+                    <div class="stat-label">Năm hòa bình & phát triển</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="section" id="gallery">
+            <h2 class="section-title">🖼️ Khoảnh Khắc Lịch Sử</h2>
+            <p class="section-subtitle">Những hình ảnh không thể nào quên của dân tộc</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <div class="gallery-image">🏛️</div>
+                    <div class="gallery-info">
+                        <h3>Dinh Độc Lập 30/4/1975</h3>
+                        <p>Xe tăng 390 húc đổ cổng Dinh Độc Lập, đánh dấu giờ phút lịch sử.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <div class="gallery-image">🎉</div>
+                    <div class="gallery-info">
+                        <h3>Sài Gòn Ngày Chiến Thắng</h3>
+                        <p>Người dân Sài Gòn hân hoan chào đón quân giải phóng.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <div class="gallery-image">🤝</div>
+                    <div class="gallery-info">
+                        <h3>Non Sông Liền Một Dải</h3>
+                        <p>Khoảnh khắc Bắc - Nam sum họp một nhà sau 30 năm chia cắt.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <div class="gallery-image">🏅</div>
+                    <div class="gallery-info">
+                        <h3>Chiến Sĩ Giải Phóng</h3>
+                        <p>Những người lính Cụ Hồ trong giờ phút chiến thắng.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <div class="gallery-image">🕊️</div>
+                    <div class="gallery-info">
+                        <h3>Hòa Bình Lập Lại</h3>
+                        <p>Đất nước bước vào kỷ nguyên mới: Độc lập - Tự do - Hạnh phúc.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <div class="gallery-image">🏗️</div>
+                    <div class="gallery-info">
+                        <h3>Việt Nam Hôm Nay</h3>
+                        <p>51 năm sau chiến tranh, Việt Nam phát triển và hội nhập quốc tế.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Significance Section -->
+        <section class="section" id="significance">
+            <h2 class="section-title">💡 Ý Nghĩa Lịch Sử</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                <div style="padding: 25px; background: #fff9e6; border-radius: 15px;">
+                    <h3 style="color: var(--red); margin-bottom: 15px;">🏆 Chiến Thắng Vĩ Đại</h3>
+                    <p>Đánh bại đế quốc Mỹ - cường quốc quân sự hàng đầu thế giới, giải phóng hoàn toàn miền Nam.</p>
+                </div>
+                <div style="padding: 25px; background: #fff3cc; border-radius: 15px;">
+                    <h3 style="color: var(--red); margin-bottom: 15px;">🤝 Thống Nhất Đất Nước</h3>
+                    <p>Chấm dứt 30 năm chia cắt, non sông thu về một mối, Bắc Nam sum họp một nhà.</p>
+                </div>
+                <div style="padding: 25px; background: #fff9e6; border-radius: 15px;">
+                    <h3 style="color: var(--red); margin-bottom: 15px;">🌍 Cổ Vũ Thế Giới</h3>
+                    <p>Cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên toàn thế giới, vì hòa bình và tiến bộ.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" id="footer">
+            <div class="footer-message">
+                <span class="heart">❤️</span> Tự Hào Là Người Việt Nam <span class="heart">❤️</span>
+            </div>
+            <p style="font-size: 2em; margin: 20px 0;">
+                🇻🇳 VIỆT NAM HỒ CHÍ MINH MUÔN NĂM 🇻🇳
+            </p>
+            <div class="quote-box" style="max-width: 800px; margin: 30px auto;">
+                <p class="quote-text">
+                    "Dân tộc Việt Nam là một dân tộc anh hùng. Chúng ta có quyền tự hào về lịch sử vẻ vang của dân tộc."
+                </p>
+                <p class="quote-author">— Chủ tịch Hồ Chí Minh</p>
+            </div>
+            <p style="font-size: 1.2em; color: #666; margin-top: 30px;">
+                Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước
+            </p>
+            <p class="footer-signature">
+                © 2026 - Website được tạo ra với tất cả lòng tự hào và tình yêu dành cho Tổ quốc Việt Nam
+            </p>
+        </footer>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Về đầu trang">
         ↑
     </button>
 
-    <!-- Script cho hiệu ứng pháo hoa -->
     <script>
-        const canvas = document.getElementById('fireworkCanvas');
-        const ctx = canvas.getContext('2d');
+        // Loading Screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 2000);
+        });
 
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
 
-        const colors = ['#ff0000', '#ffcc00', '#ff6600', '#ff3366', '#ff9933', '#ffff00'];
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
 
-        function createFirework(x, y) {
-            const particleCount = 30;
-            
-            for (let i = 0; i < particleCount; i++) {
-                const angle = (Math.PI * 2 * i) / particleCount;
-                const velocity = 2 + Math.random() * 4;
-                const tx = Math.cos(angle) * velocity * 50;
-                const ty = Math.sin(angle) * velocity * 50;
-                
-                const particle = document.createElement('div');
-                particle.className = 'particle';
-                particle.style.left = x + 'px';
-                particle.style.top = y + 'px';
-                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                particle.style.setProperty('--tx', tx + 'px');
-                particle.style.setProperty('--ty', ty + 'px');
-                
-                canvas.parentElement.appendChild(particle);
-                
-                setTimeout(() => {
-                    particle.remove();
-                }, 1000);
+        // Tạo sao vàng bay
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const starCount = 30;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = '⭐';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                star.style.animationDelay = Math.random() * 15 + 's';
+                star.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                container.appendChild(star);
             }
         }
 
-        // Tạo pháo hoa ngẫu nhiên
-        function randomFirework() {
-            const x = Math.random() * canvas.width;
-            const y = Math.random() * (canvas.height * 0.6);
-            createFirework(x, y);
-        }
+        createStars();
 
-        // Tạo pháo hoa mỗi 2 giây
-        setInterval(randomFirework, 2000);
+        // Pháo hoa Canvas nâng cao
+        const canvas = document.getElementById('fireworkCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let fireworks = [];
+        let particles = [];
 
-        // Tạo pháo hoa khi click
-        canvas.addEventListener('click', (e) => {
-            createFirework(e.clientX, e.clientY);
-        });
-
-        // Thay đổi kích thước canvas khi resize
-        window.addEventListener('resize', () => {
+        function resizeCanvas() {
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.015;
+                this.gravity = 0.05;
+                this.size = Math.random() * 3 + 2;
+            }
+
+            update() {
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Firework {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.colors = ['#ff0000', '#ffcd00', '#ff6600', '#ff3366', '#ff9933', '#ffff00', '#ff4444'];
+                this.color = this.colors[Math.floor(Math.random() * this.colors.length)];
+                this.particles = [];
+                
+                for (let i = 0; i < 60; i++) {
+                    this.particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+
+            update() {
+                this.particles.forEach(particle => particle.update());
+                this.particles = this.particles.filter(p => p.alpha > 0);
+            }
+
+            draw() {
+                this.particles.forEach(particle => particle.draw());
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0)';
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            fireworks.forEach((fw, index) => {
+                fw.update();
+                fw.draw();
+                if (fw.particles.length === 0) {
+                    fireworks.splice(index, 1);
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        function launchFirework(x, y) {
+            fireworks.push(new Firework(x, y));
+        }
+
+        // Tự động bắn pháo hoa
+        setInterval(() => {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height * 0.7);
+            launchFirework(x, y);
+        }, 1500);
+
+        // Bắn pháo hoa khi click
+        canvas.addEventListener('click', (e) => {
+            launchFirework(e.clientX, e.clientY);
+            launchFirework(e.clientX - 30, e.clientY - 30);
+            launchFirework(e.clientX + 30, e.clientY - 30);
         });
+
+        animate();
+
+        // Smooth scroll cho navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Hiệu ứng parallax cho hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                const speed = scrolled * 0.3;
+                hero.style.backgroundPosition = `center ${speed}px`;
+            }
+        });
+
+        console.log('🇻🇳 Chào mừng kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước!');
+        console.log('30/4/1975 - 30/4/2026');
+        console.log('Việt Nam Hồ Chí Minh muôn năm!');
     </script>
 </body>
 </html>

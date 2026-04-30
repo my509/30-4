@@ -7,8 +7,9 @@
     <meta property="og:title" content="30/4 - Ngày Thống Nhất Đất Nước">
     <meta property="og:description" content="Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://flagcdn.com/w640/vn.png">
     <title>30/4/1975 - 30/4/2026 | VIỆT NAM THỐNG NHẤT</title>
+    
+    <!-- Web Audio API cho nhạc nền -->
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700;900&family=Dancing+Script:wght@700&display=swap');
 
@@ -37,56 +38,126 @@
         }
 
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 10px;
         }
 
         ::-webkit-scrollbar-track {
             background: var(--dark-red);
+            border-radius: 10px;
         }
 
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(var(--yellow), var(--gold));
+            background: linear-gradient(45deg, var(--yellow), #fff, var(--yellow));
             border-radius: 10px;
+            border: 2px solid var(--dark-red);
         }
 
         body {
             font-family: 'Montserrat', sans-serif;
-            background: #000;
+            background: linear-gradient(135deg, #1a0000, #330000, #0a0000);
             overflow-x: hidden;
             color: var(--white);
             line-height: 1.6;
             cursor: default;
+            position: relative;
         }
 
-        /* Video Background */
-        .video-background {
+        /* Audio Controls */
+        .audio-controls {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            overflow: hidden;
+            bottom: 120px;
+            right: 40px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
-        .video-bg-overlay {
+        .audio-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            color: var(--yellow);
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .audio-btn:hover {
+            background: rgba(255, 215, 0, 0.4);
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .audio-btn.muted {
+            opacity: 0.5;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .audio-btn .tooltip {
+            position: absolute;
+            right: 70px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .audio-btn:hover .tooltip {
+            opacity: 1;
+        }
+
+        /* Volume Slider */
+        .volume-slider-container {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, 
-                rgba(139, 0, 0, 0.7) 0%, 
-                rgba(218, 37, 29, 0.6) 30%, 
-                rgba(139, 0, 0, 0.7) 60%, 
-                rgba(100, 0, 0, 0.8) 100%);
-            z-index: -1;
-            animation: gradientShift 10s ease-in-out infinite;
+            bottom: 240px;
+            right: 50px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
         }
 
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+        .volume-slider {
+            -webkit-appearance: none;
+            width: 120px;
+            height: 6px;
+            background: rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            outline: none;
+            transform: rotate(-90deg);
+            transform-origin: 60px 60px;
+            margin-bottom: 110px;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            background: var(--yellow);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid #fff;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .volume-icon {
+            font-size: 1.5em;
+            color: var(--yellow);
         }
 
         /* Particle Network */
@@ -96,8 +167,19 @@
             left: 0;
             width: 100%;
             height: 100%;
-            z-index: -1;
+            z-index: 0;
             pointer-events: none;
+        }
+
+        /* Firework Canvas */
+        #fireworkCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
         }
 
         /* Floating elements */
@@ -105,59 +187,67 @@
             position: fixed;
             pointer-events: none;
             z-index: 0;
-            animation: floatAround 20s infinite linear;
-            opacity: 0.3;
-            font-size: 50px;
+            animation: floatAround 30s infinite linear;
+            opacity: 0.4;
+            font-size: 60px;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
         }
 
+        .floating-element:nth-child(1) { top: 5%; left: 5%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 15%; right: 10%; animation-delay: -7s; font-size: 45px; }
+        .floating-element:nth-child(3) { bottom: 25%; left: 15%; animation-delay: -14s; font-size: 55px; }
+        .floating-element:nth-child(4) { bottom: 10%; right: 5%; animation-delay: -21s; }
+
         @keyframes floatAround {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(100px, -50px) rotate(90deg); }
-            50% { transform: translate(0, -100px) rotate(180deg); }
-            75% { transform: translate(-100px, -50px) rotate(270deg); }
-            100% { transform: translate(0, 0) rotate(360deg); }
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            25% { transform: translate(80px, -40px) rotate(90deg) scale(1.1); }
+            50% { transform: translate(0, -80px) rotate(180deg) scale(1); }
+            75% { transform: translate(-80px, -40px) rotate(270deg) scale(0.9); }
+            100% { transform: translate(0, 0) rotate(360deg) scale(1); }
         }
 
         /* Cursor effect */
         .cursor-glow {
             position: fixed;
-            width: 300px;
-            height: 300px;
+            width: 350px;
+            height: 350px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.15), transparent 70%);
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.2), transparent 70%);
             pointer-events: none;
             z-index: 0;
             transform: translate(-50%, -50%);
+            transition: all 0.1s ease;
         }
 
         /* Main Container */
         .main-wrapper {
             position: relative;
-            z-index: 1;
+            z-index: 2;
             max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
 
-        /* Loading Screen Cao Cấp */
+        /* Loading Screen */
         .loading-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: #000;
+            background: radial-gradient(ellipse at center, #1a0000, #000);
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 10000;
-            transition: all 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+            transition: all 1.5s cubic-bezier(0.77, 0, 0.175, 1);
         }
 
         .loading-screen.hidden {
             opacity: 0;
             visibility: hidden;
-            transform: scale(1.2);
+            transform: scale(1.3);
+            filter: blur(10px);
         }
 
         .loading-content {
@@ -165,24 +255,27 @@
         }
 
         .loading-logo {
-            font-size: 150px;
-            animation: loadingPulse 1.5s ease-in-out infinite;
-            filter: drop-shadow(0 0 50px rgba(255, 215, 0, 0.8));
+            font-size: 200px;
+            animation: loadingPulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 80px rgba(255, 215, 0, 0.9));
         }
 
         @keyframes loadingPulse {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 50px rgba(255, 215, 0, 0.8)); }
-            50% { transform: scale(1.1); filter: drop-shadow(0 0 100px rgba(255, 215, 0, 1)); }
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 80px rgba(255, 215, 0, 0.9)); }
+            50% { transform: scale(1.15); filter: drop-shadow(0 0 150px rgba(255, 215, 0, 1)); }
         }
 
         .loading-text {
-            font-size: 2em;
-            font-weight: 700;
+            font-size: 3em;
+            font-weight: 900;
             background: linear-gradient(45deg, var(--yellow), #fff, var(--yellow));
+            background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             animation: shimmer 2s linear infinite;
+            margin: 20px 0;
+            letter-spacing: 5px;
         }
 
         @keyframes shimmer {
@@ -191,8 +284,8 @@
         }
 
         .loading-bar-container {
-            width: 350px;
-            height: 4px;
+            width: 400px;
+            height: 5px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
             margin: 30px auto 0;
@@ -204,7 +297,7 @@
             height: 100%;
             background: linear-gradient(90deg, var(--yellow), #fff, var(--yellow));
             border-radius: 10px;
-            animation: loadingProgress 2.5s ease-in-out;
+            animation: loadingProgress 3s ease-in-out;
             width: 100%;
             position: relative;
         }
@@ -230,7 +323,19 @@
             to { width: 100%; }
         }
 
-        /* Navigation Glass */
+        .loading-hint {
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 20px;
+            font-size: 1em;
+            animation: fadeHint 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeHint {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Navigation */
         .navbar {
             background: var(--glass-strong);
             backdrop-filter: var(--blur);
@@ -248,7 +353,7 @@
             position: sticky;
             top: 20px;
             z-index: 100;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
         }
 
         @keyframes slideDownGlow {
@@ -268,13 +373,14 @@
             font-size: 1.8em;
             font-weight: 900;
             background: linear-gradient(45deg, var(--yellow), #fff, var(--yellow));
+            background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            animation: shimmer 3s linear infinite;
             display: flex;
             align-items: center;
             gap: 10px;
-            text-shadow: var(--text-glow);
         }
 
         .nav-links {
@@ -286,103 +392,39 @@
 
         .nav-links a {
             text-decoration: none;
-            color: var(--white);
+            color: rgba(255, 255, 255, 0.9);
             font-weight: 600;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
             position: relative;
-            padding: 8px 15px;
-            border-radius: 20px;
-            letter-spacing: 0.5px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            letter-spacing: 1px;
+            font-size: 0.95em;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 25px;
+            padding: 2px;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.5), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
         }
 
         .nav-links a:hover {
-            background: rgba(255, 255, 255, 0.2);
             color: var(--yellow);
             text-shadow: var(--text-glow);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
-        /* Hero Section Glass */
-        .hero {
-            background: var(--glass);
-            backdrop-filter: var(--blur);
-            -webkit-backdrop-filter: var(--blur);
-            border-radius: 30px;
-            padding: 80px 40px;
-            text-align: center;
-            margin-bottom: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
-            animation: fadeInUp 1s ease-out 0.3s both;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
-            animation: rotate 15s linear infinite;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 4.5em;
-            font-weight: 900;
-            background: linear-gradient(45deg, var(--yellow), #fff, var(--yellow), #fff);
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: goldenShine 3s ease-in-out infinite;
-            text-shadow: none;
-            line-height: 1.2;
-        }
-
-        @keyframes goldenShine {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .hero-date {
-            display: inline-block;
-            font-size: 2.5em;
-            font-weight: 900;
-            padding: 20px 50px;
-            border-radius: 60px;
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 255, 255, 0.1));
-            border: 2px solid rgba(255, 215, 0, 0.5);
-            margin: 30px 0;
-            letter-spacing: 3px;
-            animation: dateGlow 2s ease-in-out infinite;
-            backdrop-filter: blur(10px);
-        }
-
-        @keyframes dateGlow {
-            0%, 100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.4); }
-            50% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.8), 0 0 100px rgba(255, 215, 0, 0.3); }
-        }
-
-        .flag-large {
-            font-size: 10em;
-            animation: flag3D 4s ease-in-out infinite;
-            display: inline-block;
-            filter: drop-shadow(0 0 50px rgba(255, 215, 0, 0.5));
-        }
-
-        @keyframes flag3D {
-            0%, 100% { transform: perspective(500px) rotateY(0deg) scale(1); }
-            25% { transform: perspective(500px) rotateY(10deg) scale(1.05); }
-            75% { transform: perspective(500px) rotateY(-10deg) scale(1.05); }
+        .nav-links a:hover::before {
+            opacity: 1;
         }
 
         /* Sections */
@@ -393,14 +435,33 @@
             border-radius: 30px;
             padding: 60px 50px;
             margin-bottom: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
             animation: fadeInUp 0.8s ease-out both;
-            transition: transform 0.3s ease;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.05), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .section:hover::before {
+            left: 100%;
         }
 
         .section:hover {
             transform: translateY(-5px);
+            border-color: rgba(255, 215, 0, 0.4);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), 0 0 60px rgba(255, 215, 0, 0.1);
         }
 
         .section-title {
@@ -416,36 +477,184 @@
             display: flex;
             align-items: center;
             gap: 15px;
+            position: relative;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+                filter: blur(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--glass);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            border-radius: 30px;
+            padding: 100px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease-out 0.3s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 5em;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--yellow), #fff, var(--yellow), #fff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: goldenShine 3s ease-in-out infinite;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        @keyframes goldenShine {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-date {
+            display: inline-block;
+            font-size: 2.8em;
+            font-weight: 900;
+            padding: 25px 60px;
+            border-radius: 60px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            margin: 30px 0;
+            letter-spacing: 5px;
+            animation: dateGlow 2.5s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+        }
+
+        @keyframes dateGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.4); }
+            50% { box-shadow: 0 0 80px rgba(255, 215, 0, 0.8), 0 0 150px rgba(255, 215, 0, 0.3); }
+        }
+
+        .flag-large {
+            font-size: 12em;
+            animation: flag3D 4s ease-in-out infinite;
+            display: inline-block;
+            filter: drop-shadow(0 0 80px rgba(255, 215, 0, 0.6));
+        }
+
+        @keyframes flag3D {
+            0%, 100% { transform: perspective(600px) rotateY(0deg) scale(1); }
+            25% { transform: perspective(600px) rotateY(15deg) scale(1.08); }
+            75% { transform: perspective(600px) rotateY(-15deg) scale(1.08); }
         }
 
         /* Quote Box */
         .quote-box {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 255, 255, 0.05));
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 255, 255, 0.03));
             border-left: 5px solid var(--yellow);
             padding: 40px;
             border-radius: 20px;
             margin: 40px 0;
             position: relative;
             backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
         }
 
         .quote-box::before {
             content: '"';
             position: absolute;
-            top: -20px;
+            top: -30px;
             left: 20px;
-            font-size: 150px;
-            color: rgba(255, 215, 0, 0.1);
+            font-size: 200px;
+            color: rgba(255, 215, 0, 0.08);
             font-family: 'Playfair Display', serif;
             line-height: 1;
+            pointer-events: none;
         }
 
         .quote-text {
             font-family: 'Playfair Display', serif;
-            font-size: 1.6em;
+            font-size: 1.5em;
             line-height: 1.8;
             font-style: italic;
-            color: #fff;
+            color: rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Countdown */
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .countdown-item {
+            text-align: center;
+            padding: 35px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .countdown-item:hover {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: var(--yellow);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .countdown-number {
+            font-size: 3.5em;
+            font-weight: 900;
+            color: var(--yellow);
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            line-height: 1;
+        }
+
+        .countdown-label {
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+            font-size: 1.1em;
+            letter-spacing: 2px;
         }
 
         /* Timeline */
@@ -461,12 +670,7 @@
             transform: translateX(-50%);
             width: 4px;
             height: 100%;
-            background: linear-gradient(180deg, 
-                transparent, 
-                var(--yellow), 
-                var(--yellow), 
-                var(--yellow), 
-                transparent);
+            background: linear-gradient(180deg, transparent, var(--yellow), var(--yellow), transparent);
             box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
         }
 
@@ -488,20 +692,20 @@
         }
 
         .timeline-content {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 255, 255, 0.05));
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 255, 255, 0.03));
             backdrop-filter: blur(10px);
             padding: 30px;
             border-radius: 20px;
             border: 1px solid rgba(255, 215, 0, 0.2);
-            transition: all 0.4s ease;
+            transition: all 0.5s ease;
             position: relative;
         }
 
         .timeline-content:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
             border-color: var(--yellow);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 255, 255, 0.1));
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.2);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 255, 255, 0.05));
         }
 
         .timeline-date {
@@ -513,7 +717,8 @@
             font-weight: 900;
             font-size: 1.2em;
             margin-bottom: 15px;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
         }
 
         .timeline-dot {
@@ -522,16 +727,16 @@
             width: 24px;
             height: 24px;
             background: var(--yellow);
-            border: 4px solid #fff;
+            border: 5px solid #fff;
             border-radius: 50%;
             z-index: 2;
             box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
-            animation: dotPulse 2s infinite;
+            animation: dotBreath 2s ease-in-out infinite;
         }
 
-        @keyframes dotPulse {
-            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
-            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 1); }
+        @keyframes dotBreath {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); transform: scale(1); }
+            50% { box-shadow: 0 0 50px rgba(255, 215, 0, 1); transform: scale(1.2); }
         }
 
         .timeline-item:nth-child(odd) .timeline-dot {
@@ -546,33 +751,49 @@
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
+            gap: 30px;
             margin-top: 30px;
         }
 
         .stat-card {
             text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 255, 255, 0.05));
+            padding: 45px 25px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 255, 255, 0.03));
             border-radius: 20px;
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.5s ease;
             backdrop-filter: blur(10px);
+            cursor: pointer;
         }
 
         .stat-card:hover {
-            transform: translateY(-10px) scale(1.05);
+            transform: translateY(-15px) scale(1.05);
             border-color: var(--yellow);
-            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+            box-shadow: 0 30px 60px rgba(255, 215, 0, 0.2);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 255, 255, 0.08));
         }
 
         .stat-number {
-            font-size: 4em;
+            font-size: 5em;
             font-weight: 900;
             background: linear-gradient(45deg, var(--yellow), #fff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            line-height: 1;
+            animation: glowText 2s ease-in-out infinite;
+        }
+
+        @keyframes glowText {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 15px;
+            font-size: 1.2em;
+            letter-spacing: 2px;
         }
 
         /* Gallery */
@@ -583,7 +804,7 @@
         }
 
         .gallery-card {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 255, 255, 0.05));
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08), rgba(255, 255, 255, 0.03));
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid rgba(255, 215, 0, 0.2);
@@ -593,18 +814,18 @@
         }
 
         .gallery-card:hover {
-            transform: translateY(-15px) rotateX(5deg);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
             border-color: var(--yellow);
         }
 
         .gallery-image {
             height: 250px;
-            background: linear-gradient(135deg, rgba(218, 37, 29, 0.5), rgba(255, 215, 0, 0.5));
+            background: linear-gradient(135deg, rgba(218, 37, 29, 0.4), rgba(255, 215, 0, 0.4));
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 6em;
+            font-size: 7em;
             position: relative;
             overflow: hidden;
         }
@@ -614,7 +835,7 @@
             position: absolute;
             width: 200%;
             height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.15), transparent);
             animation: shine 3s infinite;
         }
 
@@ -631,6 +852,7 @@
             color: var(--yellow);
             font-size: 1.5em;
             margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
         }
 
         /* Footer */
@@ -638,16 +860,16 @@
             background: var(--glass);
             backdrop-filter: var(--blur);
             border-radius: 30px;
-            padding: 60px 40px;
+            padding: 80px 40px;
             text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
             animation: fadeInUp 0.8s ease-out 0.9s both;
         }
 
         .footer-message {
             font-family: 'Playfair Display', serif;
-            font-size: 3em;
+            font-size: 3.5em;
             background: linear-gradient(45deg, var(--yellow), #fff, var(--yellow));
             background-size: 200% auto;
             -webkit-background-clip: text;
@@ -655,13 +877,15 @@
             background-clip: text;
             animation: goldenShine 3s infinite;
             margin-bottom: 30px;
+            line-height: 1.3;
         }
 
         .signature {
             font-family: 'Dancing Script', cursive;
-            font-size: 2em;
+            font-size: 2.5em;
             color: var(--yellow);
-            margin-top: 20px;
+            margin-top: 30px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
         }
 
         /* Back to Top */
@@ -681,11 +905,11 @@
             font-size: 2em;
             cursor: pointer;
             border: 2px solid rgba(255, 215, 0, 0.5);
-            transition: all 0.3s ease;
+            transition: all 0.5s ease;
             z-index: 1000;
             opacity: 0;
             visibility: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         .back-to-top.show {
@@ -694,39 +918,17 @@
         }
 
         .back-to-top:hover {
-            background: rgba(255, 215, 0, 0.4);
-            transform: translateY(-5px) scale(1.1);
-            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.4);
+            background: rgba(255, 215, 0, 0.5);
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 0 20px 50px rgba(255, 215, 0, 0.5);
         }
 
-        /* Countdown Section */
-        .countdown-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-            margin: 30px 0;
-        }
-
-        .countdown-item {
-            text-align: center;
-            padding: 30px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 215, 0, 0.3);
-        }
-
-        .countdown-number {
-            font-size: 3em;
-            font-weight: 900;
-            color: var(--yellow);
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-        }
-
+        /* Responsive */
         @media (max-width: 768px) {
-            .hero-title { font-size: 2.5em; }
-            .hero-date { font-size: 1.8em; padding: 15px 30px; }
+            .hero-title { font-size: 2.8em; }
+            .hero-date { font-size: 1.5em; padding: 15px 30px; }
             .flag-large { font-size: 6em; }
-            .section { padding: 40px 20px; }
+            .section { padding: 30px 20px; }
             .section-title { font-size: 2em; }
             .timeline::before { left: 20px; }
             .timeline-item { width: 100%; padding-left: 60px; padding-right: 20px; }
@@ -734,6 +936,43 @@
             .timeline-item:nth-child(even) { left: 0; text-align: left; }
             .timeline-item:nth-child(odd) .timeline-dot,
             .timeline-item:nth-child(even) .timeline-dot { left: -16px; }
+            .audio-controls { bottom: 100px; right: 20px; }
+        }
+
+        /* Sound wave animation */
+        .sound-wave {
+            position: fixed;
+            bottom: 130px;
+            right: 110px;
+            z-index: 999;
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 30px;
+            pointer-events: none;
+        }
+
+        .sound-wave-bar {
+            width: 4px;
+            background: var(--yellow);
+            border-radius: 2px;
+            animation: soundWave 0.5s ease-in-out infinite;
+        }
+
+        .sound-wave-bar:nth-child(1) { animation-delay: 0s; height: 15px; }
+        .sound-wave-bar:nth-child(2) { animation-delay: 0.1s; height: 25px; }
+        .sound-wave-bar:nth-child(3) { animation-delay: 0.2s; height: 20px; }
+        .sound-wave-bar:nth-child(4) { animation-delay: 0.3s; height: 30px; }
+        .sound-wave-bar:nth-child(5) { animation-delay: 0.4s; height: 18px; }
+
+        .sound-wave.paused .sound-wave-bar {
+            animation-play-state: paused;
+            opacity: 0.3;
+        }
+
+        @keyframes soundWave {
+            0%, 100% { transform: scaleY(1); opacity: 0.7; }
+            50% { transform: scaleY(0.3); opacity: 1; }
         }
     </style>
 </head>
@@ -746,25 +985,51 @@
             <div class="loading-bar-container">
                 <div class="loading-bar-progress"></div>
             </div>
+            <p class="loading-hint">🎵 Đang chuẩn bị nhạc nền...</p>
         </div>
     </div>
 
-    <!-- Video Background -->
-    <div class="video-background">
-        <div class="video-bg-overlay"></div>
-    </div>
-
-    <!-- Particle Network Canvas -->
+    <!-- Particle Network -->
     <canvas class="particle-network" id="particleCanvas"></canvas>
+
+    <!-- Firework Canvas -->
+    <canvas id="fireworkCanvas"></canvas>
 
     <!-- Cursor Glow -->
     <div class="cursor-glow" id="cursorGlow"></div>
 
     <!-- Floating Elements -->
-    <div class="floating-element" style="top: 10%; left: 10%;">⭐</div>
-    <div class="floating-element" style="top: 20%; right: 15%; animation-delay: -5s;">🌟</div>
-    <div class="floating-element" style="bottom: 30%; left: 20%; animation-delay: -10s;">✨</div>
-    <div class="floating-element" style="bottom: 15%; right: 10%; animation-delay: -15s;">⭐</div>
+    <div class="floating-element">⭐</div>
+    <div class="floating-element">🌟</div>
+    <div class="floating-element">✨</div>
+    <div class="floating-element">💫</div>
+
+    <!-- Sound Wave Animation -->
+    <div class="sound-wave" id="soundWave">
+        <div class="sound-wave-bar"></div>
+        <div class="sound-wave-bar"></div>
+        <div class="sound-wave-bar"></div>
+        <div class="sound-wave-bar"></div>
+        <div class="sound-wave-bar"></div>
+    </div>
+
+    <!-- Audio Controls -->
+    <div class="audio-controls">
+        <button class="audio-btn" id="musicToggle" title="Bật/Tắt nhạc nền">
+            🎵
+            <span class="tooltip">Nhạc nền</span>
+        </button>
+        <button class="audio-btn" id="sfxToggle" title="Bật/Tắt hiệu ứng âm thanh">
+            🔊
+            <span class="tooltip">Hiệu ứng</span>
+        </button>
+    </div>
+
+    <!-- Volume Slider -->
+    <div class="volume-slider-container">
+        <span class="volume-icon">🔉</span>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50" title="Âm lượng">
+    </div>
 
     <!-- Main Content -->
     <div class="main-wrapper" id="mainContent">
@@ -774,8 +1039,8 @@
             <div class="nav-logo">⭐ 30/4 ⭐</div>
             <ul class="nav-links">
                 <li><a href="#home">Trang Chủ</a></li>
-                <li><a href="#history">Lịch Sử</a></li>
                 <li><a href="#countdown">Đếm Ngược</a></li>
+                <li><a href="#history">Lịch Sử</a></li>
                 <li><a href="#gallery">Hình Ảnh</a></li>
                 <li><a href="#significance">Ý Nghĩa</a></li>
             </ul>
@@ -787,46 +1052,46 @@
                 <div class="flag-large">🇻🇳</div>
                 <h1 class="hero-title">Ngày Thống Nhất<br>Đất Nước</h1>
                 <div class="hero-date">30/4/1975 - 30/4/2026</div>
-                <p style="font-size: 2em; font-weight: 300; margin: 20px 0; color: #fff;">
+                <p style="font-size: 2.5em; font-weight: 300; margin: 30px 0; color: #fff; text-shadow: 0 0 30px rgba(255,215,0,0.5);">
                     51 Năm - Non Sông Liền Một Dải
-                </p>
-                <p style="font-size: 1.3em; color: rgba(255,255,255,0.8); font-weight: 300;">
-                    "Đại thắng mùa xuân - Mốc son chói lọi trong lịch sử dân tộc"
                 </p>
             </div>
         </section>
 
-        <!-- Quote Section -->
+        <!-- Quote -->
         <section class="section">
             <div class="quote-box">
                 <p class="quote-text">
                     "Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc như một trong những trang chói lọi nhất, một biểu tượng sáng ngời về chủ nghĩa anh hùng cách mạng và trí tuệ con người Việt Nam."
                 </p>
-                <p style="text-align: right; margin-top: 20px; color: var(--yellow); font-weight: 700;">
+                <p style="text-align: right; margin-top: 25px; color: var(--yellow); font-weight: 700; font-size: 1.2em;">
                     — Đại tướng Võ Nguyên Giáp
                 </p>
             </div>
         </section>
 
-        <!-- Countdown Section -->
+        <!-- Countdown -->
         <section class="section" id="countdown">
-            <h2 class="section-title">⏰ Đếm Ngược Đến 30/4/2026</h2>
+            <h2 class="section-title">⏰ Đếm Ngược Đến Đại Lễ</h2>
+            <p style="color: rgba(255,255,255,0.7); font-size: 1.3em; margin-bottom: 20px;">
+                Cùng chờ đón ngày 30/4/2026
+            </p>
             <div class="countdown-grid" id="countdownGrid">
                 <div class="countdown-item">
                     <div class="countdown-number" id="days">--</div>
-                    <div style="color: #fff; margin-top: 10px;">Ngày</div>
+                    <div class="countdown-label">NGÀY</div>
                 </div>
                 <div class="countdown-item">
                     <div class="countdown-number" id="hours">--</div>
-                    <div style="color: #fff; margin-top: 10px;">Giờ</div>
+                    <div class="countdown-label">GIỜ</div>
                 </div>
                 <div class="countdown-item">
                     <div class="countdown-number" id="minutes">--</div>
-                    <div style="color: #fff; margin-top: 10px;">Phút</div>
+                    <div class="countdown-label">PHÚT</div>
                 </div>
                 <div class="countdown-item">
                     <div class="countdown-number" id="seconds">--</div>
-                    <div style="color: #fff; margin-top: 10px;">Giây</div>
+                    <div class="countdown-label">GIÂY</div>
                 </div>
             </div>
         </section>
@@ -843,8 +1108,8 @@
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <span class="timeline-date">10/3/1975</span>
-                        <h3 style="color: var(--yellow); margin: 10px 0;">Chiến dịch Tây Nguyên</h3>
-                        <p style="color: rgba(255,255,255,0.8);">Mở màn cuộc Tổng tiến công và nổi dậy mùa Xuân 1975. Quân ta tiến công và giải phóng Buôn Ma Thuột.</p>
+                        <h3 style="color: var(--yellow); margin: 15px 0; font-size: 1.5em;">Chiến dịch Tây Nguyên</h3>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Mở màn cuộc Tổng tiến công và nổi dậy mùa Xuân 1975. Quân ta tiến công và giải phóng Buôn Ma Thuột.</p>
                     </div>
                 </div>
 
@@ -852,8 +1117,8 @@
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <span class="timeline-date">26/3/1975</span>
-                        <h3 style="color: var(--yellow); margin: 10px 0;">Giải phóng Huế</h3>
-                        <p style="color: rgba(255,255,255,0.8);">Thành phố Huế và tỉnh Thừa Thiên Huế hoàn toàn được giải phóng.</p>
+                        <h3 style="color: var(--yellow); margin: 15px 0; font-size: 1.5em;">Giải phóng Huế</h3>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Thành phố Huế và tỉnh Thừa Thiên Huế hoàn toàn được giải phóng, mở đường tiến về Đà Nẵng.</p>
                     </div>
                 </div>
 
@@ -861,8 +1126,8 @@
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <span class="timeline-date">29/3/1975</span>
-                        <h3 style="color: var(--yellow); margin: 10px 0;">Giải phóng Đà Nẵng</h3>
-                        <p style="color: rgba(255,255,255,0.8);">Đà Nẵng - thành phố lớn thứ hai miền Nam được giải phóng.</p>
+                        <h3 style="color: var(--yellow); margin: 15px 0; font-size: 1.5em;">Giải phóng Đà Nẵng</h3>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Đà Nẵng - thành phố lớn thứ hai miền Nam được giải phóng, tạo bước ngoặt chiến lược.</p>
                     </div>
                 </div>
 
@@ -870,8 +1135,8 @@
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <span class="timeline-date">26/4/1975</span>
-                        <h3 style="color: var(--yellow); margin: 10px 0;">Chiến dịch Hồ Chí Minh</h3>
-                        <p style="color: rgba(255,255,255,0.8);">Chiến dịch lịch sử mang tên Bác bắt đầu. 5 cánh quân tiến về Sài Gòn.</p>
+                        <h3 style="color: var(--yellow); margin: 15px 0; font-size: 1.5em;">Chiến dịch Hồ Chí Minh</h3>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Chiến dịch lịch sử mang tên Bác bắt đầu. 5 cánh quân từ các hướng tiến về Sài Gòn.</p>
                     </div>
                 </div>
 
@@ -879,8 +1144,8 @@
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <span class="timeline-date">30/4/1975</span>
-                        <h3 style="color: var(--yellow); margin: 10px 0;">Toàn Thắng 11h30</h3>
-                        <p style="color: rgba(255,255,255,0.8);">Xe tăng 390 húc đổ cổng Dinh Độc Lập. Lá cờ cách mạng tung bay, kết thúc 30 năm chiến tranh.</p>
+                        <h3 style="color: var(--yellow); margin: 15px 0; font-size: 1.5em;">Toàn Thắng - 11h30</h3>
+                        <p style="color: rgba(255,255,255,0.85); font-size: 1.1em;">Xe tăng 390 húc đổ cổng Dinh Độc Lập. Lá cờ cách mạng tung bay, kết thúc 30 năm chiến tranh, non sông thu về một mối.</p>
                     </div>
                 </div>
             </div>
@@ -890,21 +1155,21 @@
         <section class="section">
             <h2 class="section-title">📊 Những Con Số Vàng</h2>
             <div class="stats-grid">
-                <div class="stat-card">
+                <div class="stat-card" onclick="playClickSound()">
                     <div class="stat-number">30</div>
-                    <div style="color: rgba(255,255,255,0.8);">Năm chiến tranh</div>
+                    <div class="stat-label">Năm Chiến Tranh</div>
                 </div>
-                <div class="stat-card">
+                <div class="stat-card" onclick="playClickSound()">
                     <div class="stat-number">55</div>
-                    <div style="color: rgba(255,255,255,0.8);">Ngày đêm tiến công</div>
+                    <div class="stat-label">Ngày Đêm Tiến Công</div>
                 </div>
-                <div class="stat-card">
+                <div class="stat-card" onclick="playClickSound()">
                     <div class="stat-number">5</div>
-                    <div style="color: rgba(255,255,255,0.8);">Cánh quân thần tốc</div>
+                    <div class="stat-label">Cánh Quân Thần Tốc</div>
                 </div>
-                <div class="stat-card">
+                <div class="stat-card" onclick="playClickSound()">
                     <div class="stat-number">51</div>
-                    <div style="color: rgba(255,255,255,0.8);">Năm hòa bình</div>
+                    <div class="stat-label">Năm Hòa Bình</div>
                 </div>
             </div>
         </section>
@@ -913,46 +1178,46 @@
         <section class="section" id="gallery">
             <h2 class="section-title">🖼️ Khoảnh Khắc Thiêng Liêng</h2>
             <div class="gallery-grid">
-                <div class="gallery-card">
+                <div class="gallery-card" onclick="playClickSound()">
                     <div class="gallery-image">🏛️</div>
                     <div class="gallery-info">
                         <h3>Dinh Độc Lập 1975</h3>
                         <p style="color: rgba(255,255,255,0.7);">Khoảnh khắc lịch sử xe tăng tiến vào Dinh Độc Lập.</p>
                     </div>
                 </div>
-                <div class="gallery-card">
+                <div class="gallery-card" onclick="playClickSound()">
                     <div class="gallery-image">🎉</div>
                     <div class="gallery-info">
                         <h3>Niềm Vui Chiến Thắng</h3>
-                        <p style="color: rgba(255,255,255,0.7);">Người dân Sài Gòn đón chào quân giải phóng.</p>
+                        <p style="color: rgba(255,255,255,0.7);">Người dân Sài Gòn hân hoan đón chào quân giải phóng.</p>
                     </div>
                 </div>
-                <div class="gallery-card">
+                <div class="gallery-card" onclick="playClickSound()">
                     <div class="gallery-image">🤝</div>
                     <div class="gallery-info">
                         <h3>Non Sông Liền Một Dải</h3>
-                        <p style="color: rgba(255,255,255,0.7);">Bắc Nam sum họp một nhà sau 30 năm.</p>
+                        <p style="color: rgba(255,255,255,0.7);">Bắc Nam sum họp một nhà sau 30 năm chia cắt.</p>
                     </div>
                 </div>
-                <div class="gallery-card">
+                <div class="gallery-card" onclick="playClickSound()">
                     <div class="gallery-image">🕊️</div>
                     <div class="gallery-info">
                         <h3>Hòa Bình Lập Lại</h3>
-                        <p style="color: rgba(255,255,255,0.7);">Đất nước bước vào kỷ nguyên mới.</p>
+                        <p style="color: rgba(255,255,255,0.7);">Đất nước bước vào kỷ nguyên độc lập, tự do.</p>
                     </div>
                 </div>
-                <div class="gallery-card">
+                <div class="gallery-card" onclick="playClickSound()">
                     <div class="gallery-image">🏅</div>
                     <div class="gallery-info">
                         <h3>Chiến Sĩ Anh Hùng</h3>
-                        <p style="color: rgba(255,255,255,0.7);">Những người lính Cụ Hồ quả cảm.</p>
+                        <p style="color: rgba(255,255,255,0.7);">Những người lính Cụ Hồ trong giờ phút chiến thắng.</p>
                     </div>
                 </div>
-                <div class="gallery-card">
+                <div class="gallery-card" onclick="playClickSound()">
                     <div class="gallery-image">🏗️</div>
                     <div class="gallery-info">
                         <h3>Việt Nam Hôm Nay</h3>
-                        <p style="color: rgba(255,255,255,0.7);">51 năm phát triển và hội nhập.</p>
+                        <p style="color: rgba(255,255,255,0.7);">51 năm sau chiến tranh, Việt Nam phát triển và hội nhập.</p>
                     </div>
                 </div>
             </div>
@@ -962,17 +1227,17 @@
         <section class="section" id="significance">
             <h2 class="section-title">💡 Tầm Vóc Lịch Sử</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
-                <div style="padding: 30px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2);">
-                    <h3 style="color: var(--yellow); margin-bottom: 15px; font-size: 1.5em;">🏆 Chiến Thắng Vĩ Đại</h3>
-                    <p style="color: rgba(255,255,255,0.8);">Đánh bại đế quốc Mỹ - cường quốc quân sự hàng đầu thế giới, giải phóng hoàn toàn miền Nam.</p>
+                <div style="padding: 35px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2); transition: all 0.4s ease;">
+                    <h3 style="color: var(--yellow); margin-bottom: 20px; font-size: 1.8em;">🏆 Chiến Thắng Vĩ Đại</h3>
+                    <p style="color: rgba(255,255,255,0.85); font-size: 1.1em; line-height: 1.8;">Đánh bại đế quốc Mỹ - cường quốc quân sự hàng đầu thế giới, giải phóng hoàn toàn miền Nam, thống nhất đất nước.</p>
                 </div>
-                <div style="padding: 30px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2);">
-                    <h3 style="color: var(--yellow); margin-bottom: 15px; font-size: 1.5em;">🤝 Thống Nhất Non Sông</h3>
-                    <p style="color: rgba(255,255,255,0.8);">Chấm dứt 30 năm chia cắt, non sông thu về một mối, Bắc Nam sum họp một nhà.</p>
+                <div style="padding: 35px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2); transition: all 0.4s ease;">
+                    <h3 style="color: var(--yellow); margin-bottom: 20px; font-size: 1.8em;">🤝 Thống Nhất Non Sông</h3>
+                    <p style="color: rgba(255,255,255,0.85); font-size: 1.1em; line-height: 1.8;">Chấm dứt 30 năm chia cắt đau thương, non sông thu về một mối, Bắc Nam sum họp một nhà.</p>
                 </div>
-                <div style="padding: 30px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2);">
-                    <h3 style="color: var(--yellow); margin-bottom: 15px; font-size: 1.5em;">🌍 Cổ Vũ Thế Giới</h3>
-                    <p style="color: rgba(255,255,255,0.8);">Cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên toàn thế giới.</p>
+                <div style="padding: 35px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,215,0,0.2); transition: all 0.4s ease;">
+                    <h3 style="color: var(--yellow); margin-bottom: 20px; font-size: 1.8em;">🌍 Tầm Vóc Thời Đại</h3>
+                    <p style="color: rgba(255,255,255,0.85); font-size: 1.1em; line-height: 1.8;">Cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên toàn thế giới, vì hòa bình, độc lập và tiến bộ xã hội.</p>
                 </div>
             </div>
         </section>
@@ -982,24 +1247,24 @@
             <div class="footer-message">
                 ❤️ Tự Hào Việt Nam ❤️
             </div>
-            <p style="font-size: 2.5em; margin: 20px 0;">
+            <p style="font-size: 3em; margin: 30px 0; text-shadow: 0 0 50px rgba(255,215,0,0.8);">
                 🇻🇳 VIỆT NAM HỒ CHÍ MINH MUÔN NĂM 🇻🇳
             </p>
-            <div class="quote-box" style="max-width: 800px; margin: 40px auto;">
+            <div class="quote-box" style="max-width: 800px; margin: 50px auto;">
                 <p class="quote-text">
                     "Dân tộc Việt Nam là một dân tộc anh hùng. Chúng ta có quyền tự hào về lịch sử vẻ vang của dân tộc."
                 </p>
-                <p style="text-align: right; margin-top: 20px; color: var(--yellow); font-weight: 700;">
-                    — Hồ Chí Minh
+                <p style="text-align: right; margin-top: 25px; color: var(--yellow); font-weight: 700; font-size: 1.2em;">
+                    — Chủ tịch Hồ Chí Minh
                 </p>
             </div>
-            <p style="font-size: 1.5em; color: rgba(255,255,255,0.8); margin: 30px 0;">
+            <p style="font-size: 1.5em; color: rgba(255,255,255,0.8); margin: 40px 0;">
                 Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước
             </p>
             <p class="signature">
                 Với tất cả lòng tự hào và tình yêu Tổ quốc
             </p>
-            <p style="color: rgba(255,255,255,0.5); margin-top: 20px;">
+            <p style="color: rgba(255,255,255,0.5); margin-top: 30px; font-size: 1.1em;">
                 © 2026 - Món quà tinh thần gửi đến đất nước Việt Nam yêu dấu
             </p>
         </footer>
@@ -1009,14 +1274,224 @@
     <button class="back-to-top" id="backToTop">↑</button>
 
     <script>
-        // Loading Screen
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loadingScreen').classList.add('hidden');
-            }, 2500);
+        // ============ AUDIO SYSTEM ============
+        let audioContext;
+        let musicGainNode;
+        let sfxGainNode;
+        let isMusicPlaying = false;
+        let isSfxEnabled = true;
+        let musicOscillators = [];
+        let musicAnimationId;
+
+        // Khởi tạo Audio Context
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Gain nodes cho nhạc và hiệu ứng
+                musicGainNode = audioContext.createGain();
+                musicGainNode.gain.value = 0.3;
+                musicGainNode.connect(audioContext.destination);
+                
+                sfxGainNode = audioContext.createGain();
+                sfxGainNode.gain.value = 0.5;
+                sfxGainNode.connect(audioContext.destination);
+            }
+        }
+
+        // ============ NHẠC NỀN HÀO HÙNG ============
+        function playBackgroundMusic() {
+            if (!audioContext) initAudio();
+            if (isMusicPlaying) return;
+            
+            isMusicPlaying = true;
+            document.getElementById('musicToggle').classList.remove('muted');
+            document.getElementById('soundWave').classList.remove('paused');
+            
+            const tempo = 120; // BPM
+            const beatDuration = 60 / tempo;
+            
+            function createOscillator(freq, type = 'sine', startTime, duration, gainValue = 0.15) {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+                gain.gain.setValueAtTime(0, startTime);
+                gain.gain.linearRampToValueAtTime(gainValue, startTime + 0.05);
+                gain.gain.linearRampToValueAtTime(0, startTime + duration);
+                osc.connect(gain);
+                gain.connect(musicGainNode);
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+                return osc;
+            }
+
+            function playMelodyNote(freq, startTime, duration) {
+                // Tạo âm thanh kèn trumpet mô phỏng
+                createOscillator(freq, 'sawtooth', startTime, duration, 0.08);
+                createOscillator(freq * 2, 'sine', startTime, duration, 0.04);
+                createOscillator(freq * 3, 'sine', startTime, duration, 0.02);
+            }
+
+            // Giai điệu "Như có Bác trong ngày đại thắng" - simplified
+            const melody = [
+                // Nốt nhạc: C D E G E D C
+                523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25,
+                0, // nghỉ
+                // C D E G A G E
+                523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25,
+                0, // nghỉ
+                // G A G E D C
+                783.99, 880.00, 783.99, 659.25, 587.33, 523.25,
+                0, 0, 0, 0
+            ];
+
+            const noteDuration = beatDuration * 0.8;
+            
+            function playSequence(startOffset = 0) {
+                const now = audioContext.currentTime + startOffset;
+                melody.forEach((freq, index) => {
+                    if (freq > 0) {
+                        playMelodyNote(freq, now + index * beatDuration, noteDuration);
+                    }
+                });
+                return melody.length * beatDuration;
+            }
+
+            function loopMusic() {
+                if (!isMusicPlaying) return;
+                const sequenceDuration = playSequence(0);
+                musicAnimationId = setTimeout(() => {
+                    if (isMusicPlaying) {
+                        loopMusic();
+                    }
+                }, sequenceDuration * 1000);
+            }
+
+            loopMusic();
+        }
+
+        function stopBackgroundMusic() {
+            isMusicPlaying = false;
+            document.getElementById('musicToggle').classList.add('muted');
+            document.getElementById('soundWave').classList.add('paused');
+            if (musicAnimationId) {
+                clearTimeout(musicAnimationId);
+            }
+        }
+
+        // ============ HIỆU ỨNG ÂM THANH ============
+        function playClickSound() {
+            if (!isSfxEnabled || !audioContext) return;
+            
+            const now = audioContext.currentTime;
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, now);
+            osc.frequency.exponentialRampToValueAtTime(400, now + 0.1);
+            
+            gain.gain.setValueAtTime(0.3, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+            
+            osc.connect(gain);
+            gain.connect(sfxGainNode);
+            osc.start(now);
+            osc.stop(now + 0.15);
+        }
+
+        function playFireworkSound() {
+            if (!isSfxEnabled || !audioContext) return;
+            
+            const now = audioContext.currentTime;
+            
+            // Tiếng nổ pháo hoa
+            const osc1 = audioContext.createOscillator();
+            const osc2 = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            const filter = audioContext.createBiquadFilter();
+            
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1000, now);
+            filter.frequency.exponentialRampToValueAtTime(100, now + 0.5);
+            
+            osc1.type = 'sawtooth';
+            osc1.frequency.setValueAtTime(200, now);
+            osc1.frequency.exponentialRampToValueAtTime(50, now + 0.3);
+            
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(150, now);
+            osc2.frequency.exponentialRampToValueAtTime(30, now + 0.4);
+            
+            gain.gain.setValueAtTime(0.4, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+            
+            osc1.connect(filter);
+            osc2.connect(filter);
+            filter.connect(gain);
+            gain.connect(sfxGainNode);
+            
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + 0.5);
+            osc2.stop(now + 0.5);
+        }
+
+        function playVictorySound() {
+            if (!isSfxEnabled || !audioContext) return;
+            
+            const now = audioContext.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C E G C
+            
+            notes.forEach((freq, index) => {
+                const osc = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + index * 0.15);
+                
+                gain.gain.setValueAtTime(0, now + index * 0.15);
+                gain.gain.linearRampToValueAtTime(0.3, now + index * 0.15 + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + index * 0.15 + 0.3);
+                
+                osc.connect(gain);
+                gain.connect(sfxGainNode);
+                
+                osc.start(now + index * 0.15);
+                osc.stop(now + index * 0.15 + 0.3);
+            });
+        }
+
+        // ============ AUDIO CONTROLS ============
+        document.getElementById('musicToggle').addEventListener('click', () => {
+            initAudio();
+            if (isMusicPlaying) {
+                stopBackgroundMusic();
+            } else {
+                playBackgroundMusic();
+            }
         });
 
-        // Particle Network
+        document.getElementById('sfxToggle').addEventListener('click', function() {
+            isSfxEnabled = !isSfxEnabled;
+            this.classList.toggle('muted', !isSfxEnabled);
+            if (isSfxEnabled) {
+                playClickSound();
+            }
+        });
+
+        document.getElementById('volumeSlider').addEventListener('input', function() {
+            const volume = this.value / 100;
+            if (musicGainNode) {
+                musicGainNode.gain.setValueAtTime(volume * 0.6, audioContext.currentTime);
+            }
+            if (sfxGainNode) {
+                sfxGainNode.gain.setValueAtTime(volume, audioContext.currentTime);
+            }
+        });
+
+        // ============ PARTICLE NETWORK ============
         const particleCanvas = document.getElementById('particleCanvas');
         const pctx = particleCanvas.getContext('2d');
         
@@ -1034,10 +1509,10 @@
             reset() {
                 this.x = Math.random() * particleCanvas.width;
                 this.y = Math.random() * particleCanvas.height;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.size = Math.random() * 3 + 1;
-                this.opacity = Math.random() * 0.5 + 0.2;
+                this.vx = (Math.random() - 0.5) * 0.4;
+                this.vy = (Math.random() - 0.5) * 0.4;
+                this.size = Math.random() * 2.5 + 1;
+                this.opacity = Math.random() * 0.6 + 0.2;
             }
             update() {
                 this.x += this.vx;
@@ -1053,7 +1528,7 @@
             }
         }
 
-        const networkParticles = Array.from({ length: 100 }, () => new NetworkParticle());
+        const networkParticles = Array.from({ length: 80 }, () => new NetworkParticle());
 
         function drawConnections() {
             for (let i = 0; i < networkParticles.length; i++) {
@@ -1062,11 +1537,11 @@
                     const dy = networkParticles[i].y - networkParticles[j].y;
                     const distance = Math.sqrt(dx * dx + dy * dy);
                     
-                    if (distance < 150) {
+                    if (distance < 180) {
                         pctx.beginPath();
                         pctx.moveTo(networkParticles[i].x, networkParticles[i].y);
                         pctx.lineTo(networkParticles[j].x, networkParticles[j].y);
-                        pctx.strokeStyle = `rgba(255, 215, 0, ${0.1 * (1 - distance / 150)})`;
+                        pctx.strokeStyle = `rgba(255, 215, 0, ${0.12 * (1 - distance / 180)})`;
                         pctx.lineWidth = 1;
                         pctx.stroke();
                     }
@@ -1076,35 +1551,128 @@
 
         function animateParticles() {
             pctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
-            
             networkParticles.forEach(p => {
                 p.update();
                 p.draw();
             });
-            
             drawConnections();
             requestAnimationFrame(animateParticles);
         }
-
         animateParticles();
 
-        // Cursor Glow
+        // ============ FIREWORK CANVAS ============
+        const fireworkCanvas = document.getElementById('fireworkCanvas');
+        const fctx = fireworkCanvas.getContext('2d');
+        
+        function resizeFireworkCanvas() {
+            fireworkCanvas.width = window.innerWidth;
+            fireworkCanvas.height = window.innerHeight;
+        }
+        resizeFireworkCanvas();
+        window.addEventListener('resize', resizeFireworkCanvas);
+
+        class FireworkParticle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.015;
+                this.size = Math.random() * 3 + 2;
+                this.gravity = 0.08;
+            }
+            update() {
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                fctx.save();
+                fctx.globalAlpha = this.alpha;
+                fctx.beginPath();
+                fctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                fctx.fillStyle = this.color;
+                fctx.shadowColor = this.color;
+                fctx.shadowBlur = 12;
+                fctx.fill();
+                fctx.restore();
+            }
+        }
+
+        let fireworks = [];
+
+        function launchFirework(x, y) {
+            const colors = ['#ff0000', '#ffcd00', '#ff6600', '#ff3366', '#ff9933', '#ffff00', '#ff4444', '#ffaa00'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const particles = [];
+            
+            for (let i = 0; i < 50; i++) {
+                particles.push(new FireworkParticle(x, y, color));
+            }
+            fireworks.push(particles);
+            playFireworkSound();
+        }
+
+        function animateFireworks() {
+            fctx.fillStyle = 'rgba(0, 0, 0, 0)';
+            fctx.clearRect(0, 0, fireworkCanvas.width, fireworkCanvas.height);
+            
+            fireworks.forEach((particles, index) => {
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                if (particles.every(p => p.alpha <= 0)) {
+                    fireworks.splice(index, 1);
+                }
+            });
+            
+            requestAnimationFrame(animateFireworks);
+        }
+        animateFireworks();
+
+        // Auto fireworks
+        setInterval(() => {
+            const x = Math.random() * fireworkCanvas.width;
+            const y = Math.random() * (fireworkCanvas.height * 0.6);
+            launchFirework(x, y);
+        }, 2000);
+
+        // Click fireworks
+        fireworkCanvas.addEventListener('click', (e) => {
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    launchFirework(
+                        e.clientX + (Math.random() - 0.5) * 60,
+                        e.clientY + (Math.random() - 0.5) * 60
+                    );
+                }, i * 100);
+            }
+        });
+
+        // ============ CURSOR GLOW ============
         const cursorGlow = document.getElementById('cursorGlow');
         document.addEventListener('mousemove', (e) => {
             cursorGlow.style.left = e.clientX + 'px';
             cursorGlow.style.top = e.clientY + 'px';
         });
 
-        // Back to Top
+        // ============ BACK TO TOP ============
         const backToTopBtn = document.getElementById('backToTop');
         window.addEventListener('scroll', () => {
             backToTopBtn.classList.toggle('show', window.pageYOffset > 500);
         });
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            playClickSound();
         });
 
-        // Countdown
+        // ============ COUNTDOWN ============
         function updateCountdown() {
             const targetDate = new Date('2026-04-30T00:00:00');
             const now = new Date();
@@ -1121,76 +1689,75 @@
                 document.getElementById('minutes').textContent = minutes;
                 document.getElementById('seconds').textContent = seconds;
             } else {
-                document.getElementById('days').textContent = '🎉';
-                document.getElementById('hours').textContent = '🎉';
-                document.getElementById('minutes').textContent = '🎉';
-                document.getElementById('seconds').textContent = '🎉';
+                ['days', 'hours', 'minutes', 'seconds'].forEach(id => {
+                    document.getElementById(id).textContent = '🎉';
+                });
             }
         }
-
         setInterval(updateCountdown, 1000);
         updateCountdown();
 
-        // Smooth Scroll
+        // ============ SMOOTH SCROLL ============
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    playClickSound();
                 }
             });
         });
 
-        // Parallax
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            document.querySelectorAll('.section').forEach(section => {
-                const speed = 0.05;
-                section.style.transform = `translateY(${scrolled * speed}px)`;
-            });
+        // ============ LOADING SCREEN ============
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                // Tự động phát nhạc sau khi load (cần tương tác người dùng trước)
+                setTimeout(() => {
+                    document.body.addEventListener('click', function startAudio() {
+                        initAudio();
+                        playBackgroundMusic();
+                        playVictorySound();
+                        document.body.removeEventListener('click', startAudio);
+                    }, { once: true });
+                }, 500);
+            }, 3000);
         });
 
-        // Tạo hiệu ứng sao băng ngẫu nhiên
-        function createShootingStar() {
-            const star = document.createElement('div');
-            star.style.cssText = `
-                position: fixed;
-                width: 2px;
-                height: 80px;
-                background: linear-gradient(to bottom, rgba(255,215,0,0), rgba(255,215,0,0.8));
-                pointer-events: none;
-                z-index: 0;
-                top: ${Math.random() * 50}%;
-                left: ${Math.random() * 80}%;
-                transform: rotate(-45deg);
-                animation: shootingStar 1s linear forwards;
-            `;
-            document.body.appendChild(star);
-            setTimeout(() => star.remove(), 1000);
-        }
-
-        const shootingStarStyle = document.createElement('style');
-        shootingStarStyle.textContent = `
-            @keyframes shootingStar {
-                0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 1; }
-                100% { transform: translateX(-500px) translateY(500px) rotate(-45deg); opacity: 0; }
-            }
-        `;
-        document.head.appendChild(shootingStarStyle);
-
-        setInterval(createShootingStar, 4000);
-
-        // Console message đặc biệt
+        // ============ SPECIAL CONSOLE MESSAGE ============
         console.log(`
-        ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
-        🇻🇳 VIỆT NAM HỒ CHÍ MINH 🇻🇳
-        ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
-        Kỷ niệm 51 năm Ngày Giải phóng miền Nam
-        30/4/1975 - 30/4/2026
-        Tự hào là người Việt Nam!
-        ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐
+        ╔══════════════════════════════════════╗
+        ║  🇻🇳 VIỆT NAM HỒ CHÍ MINH 🇻🇳  ║
+        ╠══════════════════════════════════════╣
+        ║ Kỷ niệm 51 năm Ngày Giải phóng  ║
+        ║ miền Nam, thống nhất đất nước   ║
+        ║ 30/4/1975 - 30/4/2026           ║
+        ║                                  ║
+        ║ Tự hào là người Việt Nam!       ║
+        ║ Âm thanh: Nhạc nền + Hiệu ứng   ║
+        ╚══════════════════════════════════════╝
         `);
+
+        // ============ EASTER EGG: Gõ "vietnam" để phát nhạc chiến thắng ============
+        let typedString = '';
+        document.addEventListener('keydown', (e) => {
+            typedString += e.key.toLowerCase();
+            if (typedString.includes('vietnam')) {
+                playVictorySound();
+                // Tạo pháo hoa đặc biệt
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        launchFirework(
+                            Math.random() * window.innerWidth,
+                            Math.random() * window.innerHeight * 0.6
+                        );
+                    }, i * 200);
+                }
+                typedString = '';
+            }
+            if (typedString.length > 20) typedString = typedString.slice(-10);
+        });
     </script>
 </body>
 </html>

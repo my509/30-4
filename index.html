@@ -3,10 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước 30/4/1975 - 30/4/2026">
-    <meta property="og:title" content="30/4 - Ngày Thống Nhất Đất Nước">
-    <meta property="og:description" content="Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước">
-    <title>30/4/1975 - 30/4/2026 | VIỆT NAM THỐNG NHẤT</title>
+    <title>30/4 - Ngày Thống Nhất Đất Nước | VIỆT NAM</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700;900&family=Dancing+Script:wght@700&display=swap');
 
@@ -20,7 +17,6 @@
 
         body{font-family:'Montserrat',sans-serif;background:#000;overflow-x:hidden;color:var(--w);line-height:1.6}
 
-        /* Background */
         .video-bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2}
         .video-bg-overlay{
             position:fixed;top:0;left:0;width:100%;height:100%;
@@ -29,18 +25,15 @@
         }
         @keyframes gradShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
-        /* Canvas */
         #particleCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none}
         #fireworkCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
-        /* Cursor */
         .cursor-glow{
             position:fixed;width:250px;height:250px;border-radius:50%;
             background:radial-gradient(circle,rgba(255,215,0,0.12),transparent 70%);
             pointer-events:none;z-index:0;transform:translate(-50%,-50%);
         }
 
-        /* Main */
         .main-wrapper{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:15px}
 
         /* Loading */
@@ -125,7 +118,8 @@
             background:var(--g);backdrop-filter:var(--b);-webkit-backdrop-filter:var(--b);
             border-radius:25px;padding:35px 30px;margin-bottom:20px;
             border:1px solid rgba(255,255,255,0.12);box-shadow:0 15px 40px rgba(0,0,0,0.3);
-            animation:fadeInUp 0.6s ease-out both;transition:transform 0.3s;position:relative;
+            animation:fadeInUp 0.6s ease-out both;transition:transform 0.3s;
+            position:relative;overflow:visible;
         }
         .section:hover{transform:translateY(-3px)}
         .section-title{
@@ -139,15 +133,15 @@
         .quote-box{
             background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,255,255,0.03));
             border-left:3px solid var(--y);padding:25px;border-radius:15px;margin:25px 0;
-            backdrop-filter:blur(10px);
+            backdrop-filter:blur(10px);position:relative;
         }
         .quote-text{font-family:'Playfair Display',serif;font-size:1.2em;line-height:1.7;font-style:italic;color:#fff}
 
         /* Countdown */
-        .countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
+        .countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0;position:relative}
         .countdown-item{
             text-align:center;padding:20px 10px;background:rgba(255,255,255,0.04);
-            border-radius:15px;border:1px solid rgba(255,215,0,0.2);
+            border-radius:15px;border:1px solid rgba(255,215,0,0.2);position:relative;
         }
         .countdown-number{font-size:2.5em;font-weight:900;color:var(--y);text-shadow:0 0 15px rgba(255,215,0,0.4)}
         .countdown-label{font-size:0.8em;color:rgba(255,255,255,0.6);margin-top:5px}
@@ -164,7 +158,7 @@
         .timeline-content{
             background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,255,255,0.03));
             backdrop-filter:blur(10px);padding:20px;border-radius:15px;
-            border:1px solid rgba(255,215,0,0.15);transition:all 0.3s;
+            border:1px solid rgba(255,215,0,0.15);transition:all 0.3s;position:relative;
         }
         .timeline-content:hover{transform:translateY(-3px);border-color:var(--y)}
         .timeline-date{
@@ -181,10 +175,10 @@
         .timeline-item:nth-child(even) .timeline-dot{left:-12px}
 
         /* Stats */
-        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:20px}
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:20px;position:relative}
         .stat-card{
             text-align:center;padding:25px 15px;background:linear-gradient(135deg,rgba(255,215,0,0.1),rgba(255,255,255,0.03));
-            border-radius:15px;border:1px solid rgba(255,215,0,0.2);transition:all 0.3s;cursor:pointer;
+            border-radius:15px;border:1px solid rgba(255,215,0,0.2);transition:all 0.3s;cursor:pointer;position:relative;
         }
         .stat-card:hover{transform:translateY(-5px);border-color:var(--y)}
         .stat-number{
@@ -195,11 +189,11 @@
         .stat-label{color:rgba(255,255,255,0.7);font-size:0.85em;margin-top:5px}
 
         /* Gallery */
-        .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+        .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;position:relative}
         .gallery-card{
             background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,255,255,0.03));
             border-radius:15px;overflow:hidden;border:1px solid rgba(255,215,0,0.15);
-            transition:all 0.4s;cursor:pointer;
+            transition:all 0.4s;cursor:pointer;position:relative;
         }
         .gallery-card:hover{transform:translateY(-8px);border-color:var(--y)}
         .gallery-image{
@@ -207,41 +201,30 @@
             display:flex;align-items:center;justify-content:center;font-size:4em;
             position:relative;overflow:hidden;
         }
-        .gallery-info{padding:18px}
+        .gallery-info{padding:18px;position:relative}
         .gallery-info h3{color:var(--y);font-size:1.2em;margin-bottom:5px}
 
-        /* ============ TRỨNG VÀNG ============ */
-        .golden-egg{
-            position:fixed;z-index:50;cursor:pointer;
-            font-size:2em;animation:eggFloat 2s infinite;
-            transition:all 0.3s;filter:drop-shadow(0 0 15px rgba(255,215,0,0.8));
+        /* ============ TRỨNG VÀNG ẨN TRONG CONTENT ============ */
+        .hidden-egg{
+            position:absolute;cursor:pointer;z-index:10;
+            font-size:0.9em;opacity:0.15;transition:all 0.4s;
             user-select:none;-webkit-tap-highlight-color:transparent;
+            animation:eggSubtle 3s infinite;
         }
-        .golden-egg:hover{transform:scale(1.3)!important;filter:drop-shadow(0 0 30px rgba(255,215,0,1))!important}
-        .golden-egg.found{animation:eggFound 0.6s forwards;pointer-events:none}
-        @keyframes eggFloat{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-8px) rotate(5deg)}75%{transform:translateY(-3px) rotate(-5deg)}}
-        @keyframes eggFound{0%{transform:scale(1);opacity:1}50%{transform:scale(2);opacity:0.5}100%{transform:scale(0);opacity:0}}
+        .hidden-egg:hover{opacity:1;transform:scale(1.6);filter:drop-shadow(0 0 20px rgba(255,215,0,0.9))}
+        .hidden-egg.found{animation:eggFound 0.6s forwards;pointer-events:none}
+        @keyframes eggSubtle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+        @keyframes eggFound{0%{transform:scale(1);opacity:1}50%{transform:scale(2.5);opacity:0.6}100%{transform:scale(0);opacity:0}}
 
         /* Egg Counter */
         .egg-counter{
-            position:fixed;top:20px;right:20px;z-index:101;
+            position:fixed;bottom:80px;right:25px;z-index:101;
             background:rgba(0,0,0,0.85);backdrop-filter:blur(20px);
-            border:2px solid var(--y);border-radius:20px;
-            padding:10px 18px;display:flex;align-items:center;gap:8px;
-            font-weight:700;color:var(--y);font-size:0.9em;
+            border:2px solid rgba(255,215,0,0.5);border-radius:20px;
+            padding:8px 15px;display:flex;align-items:center;gap:6px;
+            font-weight:700;color:var(--y);font-size:0.8em;opacity:0.7;
         }
-        .egg-counter .egg-icon{font-size:1.3em;animation:eggFloat 1s infinite}
-        .egg-counter .count{font-size:1.5em}
-
-        /* Secret Hint */
-        .secret-hint{
-            position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:101;
-            background:rgba(0,0,0,0.85);backdrop-filter:blur(20px);
-            border:2px solid var(--y);border-radius:20px;
-            padding:8px 20px;color:var(--y);font-size:0.85em;font-weight:600;
-            opacity:0;visibility:hidden;transition:all 0.5s;
-        }
-        .secret-hint.show{opacity:1;visibility:visible}
+        .egg-counter .count{font-size:1.3em}
 
         /* Toast */
         .easter-toast{
@@ -311,6 +294,7 @@
             background:var(--g);backdrop-filter:var(--b);border-radius:25px;
             padding:40px 25px;text-align:center;border:1px solid rgba(255,255,255,0.12);
             box-shadow:0 15px 40px rgba(0,0,0,0.3);animation:fadeInUp 0.6s ease-out 0.7s both;
+            position:relative;
         }
         .footer-message{
             font-family:'Playfair Display',serif;font-size:2.2em;
@@ -320,7 +304,6 @@
         }
         .signature{font-family:'Dancing Script',cursive;font-size:1.5em;color:var(--y);margin-top:15px}
 
-        /* Back to Top */
         .back-to-top{
             position:fixed;bottom:25px;right:25px;width:45px;height:45px;border-radius:50%;
             background:rgba(255,215,0,0.2);backdrop-filter:blur(10px);color:var(--y);
@@ -346,8 +329,6 @@
             .countdown-number{font-size:2em}
             .stat-number{font-size:2.5em}
             .gallery-grid{grid-template-columns:1fr}
-            .egg-counter{top:10px;right:10px;font-size:0.75em;padding:8px 12px}
-            .golden-egg{font-size:1.5em}
         }
     </style>
 </head>
@@ -361,25 +342,19 @@
         </div>
     </div>
 
-    <!-- Background -->
     <div class="video-bg"><div class="video-bg-overlay"></div></div>
     <canvas id="particleCanvas"></canvas>
     <canvas id="fireworkCanvas"></canvas>
     <div class="cursor-glow" id="cursorGlow"></div>
 
-    <!-- Secret Hint -->
-    <div class="secret-hint" id="secretHint">🔍 Gợi ý: Gõ "trungvang" để tìm trứng!</div>
-
     <!-- Egg Counter -->
     <div class="egg-counter" id="eggCounter">
-        <span class="egg-icon">🥚</span>
-        <span id="eggCount">0</span>
-        <span>/ 7</span>
+        🥚 <span class="count" id="eggCount">0</span>/7
     </div>
 
     <!-- Toast -->
     <div class="easter-toast" id="easterToast">
-        🎉 <span id="toastMsg"></span> 🎉
+        <span id="toastMsg"></span>
         <div class="sub" id="toastSub"></div>
     </div>
 
@@ -389,28 +364,17 @@
             <div class="blessing-eggs">🥚🥚🥚🥚🥚🥚🥚</div>
             <h2 class="blessing-title">🎉 Chúc Mừng! 🎉</h2>
             <p class="blessing-text">
-                Bạn đã tìm đủ <strong>7 quả trứng vàng</strong> may mắn!<br><br>
+                Bạn đã tìm đủ <strong>7 quả trứng vàng</strong>!<br><br>
                 🌟 <strong>LỜI CHÚC TỐT LÀNH:</strong> 🌟<br><br>
                 Chúc bạn và gia đình luôn<br>
                 <strong>Mạnh Khỏe - Hạnh Phúc</strong><br>
-                <strong>May Mắn - Thành Công</strong><br>
-                trong cuộc sống!<br><br>
+                <strong>May Mắn - Thành Công</strong>!<br><br>
                 🇻🇳 <strong>Việt Nam Hồ Chí Minh Muôn Năm!</strong> 🇻🇳
             </p>
             <button class="blessing-close" onclick="closeBlessing()">Đóng Lại</button>
         </div>
     </div>
 
-    <!-- 7 Golden Eggs -->
-    <div class="golden-egg" style="top:12%;left:6%;animation-delay:0s" data-egg="1" title="Trứng vàng #1">🥚</div>
-    <div class="golden-egg" style="top:40%;right:4%;animation-delay:0.3s" data-egg="2" title="Trứng vàng #2">🥚</div>
-    <div class="golden-egg" style="bottom:25%;left:12%;animation-delay:0.6s" data-egg="3" title="Trứng vàng #3">🥚</div>
-    <div class="golden-egg" style="top:22%;right:18%;animation-delay:0.9s" data-egg="4" title="Trứng vàng #4">🥚</div>
-    <div class="golden-egg" style="bottom:18%;right:12%;animation-delay:1.2s" data-egg="5" title="Trứng vàng #5">🥚</div>
-    <div class="golden-egg" style="top:55%;left:4%;animation-delay:1.5s" data-egg="6" title="Trứng vàng #6">🥚</div>
-    <div class="golden-egg" style="bottom:42%;left:22%;animation-delay:1.8s" data-egg="7" title="Trứng vàng #7">🥚</div>
-
-    <!-- Main Content -->
     <div class="main-wrapper">
         
         <!-- Nav -->
@@ -432,18 +396,21 @@
                 <h1 class="hero-title">Ngày Thống Nhất Đất Nước</h1>
                 <div class="hero-date">30/4/1975 - 30/4/2026</div>
                 <p style="font-size:1.5em;font-weight:300;margin:15px 0;color:#fff">51 Năm - Non Sông Liền Một Dải</p>
-                <p style="color:rgba(255,215,0,0.7);font-size:0.9em;margin-top:10px">🥚 Tìm 7 quả trứng vàng ẩn quanh trang web để nhận lời chúc!</p>
             </div>
+            <!-- 🥚 Trứng #1: Ẩn sau chữ "Một Dải" -->
+            <span class="hidden-egg" style="bottom:25px;right:15%;font-size:1.1em" data-egg="1" title="???">🥚</span>
         </section>
 
         <!-- Quote -->
         <section class="section">
             <div class="quote-box">
                 <p class="quote-text">
-                    "Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc như một trong những trang chói lọi nhất, một biểu tượng sáng ngời về chủ nghĩa anh hùng cách mạng và trí tuệ con người Việt Nam."
+                    "Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc như một trong những trang chói lọi nhất."
                 </p>
                 <p style="text-align:right;margin-top:15px;color:var(--y);font-weight:600">— Đại tướng Võ Nguyên Giáp</p>
             </div>
+            <!-- 🥚 Trứng #2: Ẩn dưới tên Đại tướng -->
+            <span class="hidden-egg" style="bottom:10px;right:20px;font-size:0.8em" data-egg="2" title="???">🥚</span>
         </section>
 
         <!-- Countdown -->
@@ -455,6 +422,8 @@
                 <div class="countdown-item"><div class="countdown-number" id="minutes">--</div><div class="countdown-label">Phút</div></div>
                 <div class="countdown-item"><div class="countdown-number" id="seconds">--</div><div class="countdown-label">Giây</div></div>
             </div>
+            <!-- 🥚 Trứng #3: Ẩn trong countdown item thứ 3 -->
+            <span class="hidden-egg" style="bottom:5px;left:55%;font-size:0.9em" data-egg="3" title="???">🥚</span>
         </section>
 
         <!-- Timeline -->
@@ -464,10 +433,14 @@
             <div class="timeline">
                 <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">10/3/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Chiến dịch Tây Nguyên</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Mở màn Tổng tiến công mùa Xuân 1975. Giải phóng Buôn Ma Thuột.</p></div></div>
                 <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">26/3/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Giải phóng Huế</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Thành phố Huế và Thừa Thiên Huế hoàn toàn được giải phóng.</p></div></div>
+                <!-- 🥚 Trứng #4: Ẩn trong timeline item Huế -->
+                <span class="hidden-egg" style="top:15px;right:10px;font-size:0.75em" data-egg="4" title="???">🥚</span>
                 <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">29/3/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Giải phóng Đà Nẵng</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Đà Nẵng - thành phố lớn thứ hai miền Nam được giải phóng.</p></div></div>
                 <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">26/4/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Chiến dịch Hồ Chí Minh</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Chiến dịch lịch sử bắt đầu. 5 cánh quân tiến về Sài Gòn.</p></div></div>
                 <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><span class="timeline-date">30/4/1975</span><h3 style="color:var(--y);margin:8px 0;font-size:1.1em">Toàn Thắng - 11h30</h3><p style="color:rgba(255,255,255,0.7);font-size:0.9em">Xe tăng 390 húc đổ cổng Dinh Độc Lập. Kết thúc 30 năm chiến tranh.</p></div></div>
             </div>
+            <!-- 🥚 Trứng #5: Ẩn dưới timeline cuối -->
+            <span class="hidden-egg" style="bottom:5px;left:48%;font-size:0.85em" data-egg="5" title="???">🥚</span>
         </section>
 
         <!-- Stats -->
@@ -479,6 +452,8 @@
                 <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">Cánh Quân Thần Tốc</div></div>
                 <div class="stat-card"><div class="stat-number">51</div><div class="stat-label">Năm Hòa Bình</div></div>
             </div>
+            <!-- 🥚 Trứng #6: Ẩn trong stat "51" -->
+            <span class="hidden-egg" style="top:10px;right:5px;font-size:0.8em" data-egg="6" title="???">🥚</span>
         </section>
 
         <!-- Gallery -->
@@ -490,6 +465,8 @@
                 <div class="gallery-card"><div class="gallery-image">🤝</div><div class="gallery-info"><h3>Non Sông Liền Một Dải</h3><p style="color:rgba(255,255,255,0.6);font-size:0.9em">Bắc Nam sum họp một nhà</p></div></div>
                 <div class="gallery-card"><div class="gallery-image">🕊️</div><div class="gallery-info"><h3>Hòa Bình Lập Lại</h3><p style="color:rgba(255,255,255,0.6);font-size:0.9em">Kỷ nguyên độc lập tự do</p></div></div>
             </div>
+            <!-- 🥚 Trứng #7: Ẩn trong gallery card cuối -->
+            <span class="hidden-egg" style="bottom:5px;right:5px;font-size:0.9em" data-egg="7" title="???">🥚</span>
         </section>
 
         <!-- Significance -->
@@ -516,7 +493,7 @@
             <div class="footer-message">❤️ Tự Hào Việt Nam ❤️</div>
             <p style="font-size:1.8em;margin:15px 0">🇻🇳 VIỆT NAM HỒ CHÍ MINH MUÔN NĂM 🇻🇳</p>
             <div class="quote-box" style="max-width:600px;margin:20px auto">
-                <p class="quote-text" style="font-size:1em">"Dân tộc Việt Nam là một dân tộc anh hùng. Chúng ta có quyền tự hào về lịch sử vẻ vang của dân tộc."</p>
+                <p class="quote-text" style="font-size:1em">"Dân tộc Việt Nam là một dân tộc anh hùng."</p>
                 <p style="text-align:right;margin-top:10px;color:var(--y);font-weight:600">— Hồ Chí Minh</p>
             </div>
             <p style="color:rgba(255,255,255,0.6);font-size:0.9em">Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước</p>
@@ -527,10 +504,10 @@
     <button class="back-to-top" id="backToTop">↑</button>
 
     <script>
-        // ============ LOADING ============
+        // Loading
         window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loadingScreen').classList.add('hidden')},2500)});
 
-        // ============ PARTICLE NETWORK ============
+        // Particle Network
         const pCanvas=document.getElementById('particleCanvas'),pCtx=pCanvas.getContext('2d');
         function rP(){pCanvas.width=innerWidth;pCanvas.height=innerHeight}
         rP();window.addEventListener('resize',rP);
@@ -554,7 +531,7 @@
         }
         aP();
 
-        // ============ FIREWORKS ============
+        // Fireworks
         const fCanvas=document.getElementById('fireworkCanvas'),fCtx=fCanvas.getContext('2d');
         function rF(){fCanvas.width=innerWidth;fCanvas.height=innerHeight}
         rF();window.addEventListener('resize',rF);
@@ -569,29 +546,29 @@
         aF();
         setInterval(()=>launch(Math.random()*fCanvas.width,Math.random()*fCanvas.height*0.5),2000);
 
-        // ============ CURSOR ============
+        // Cursor
         const cursorGlow=document.getElementById('cursorGlow');
         document.addEventListener('mousemove',e=>{cursorGlow.style.left=e.clientX+'px';cursorGlow.style.top=e.clientY+'px'});
 
-        // ============ BACK TO TOP ============
+        // Back to Top
         const btt=document.getElementById('backToTop');
         window.addEventListener('scroll',()=>btt.classList.toggle('show',pageYOffset>400));
         btt.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
-        // ============ COUNTDOWN ============
+        // Countdown
         function uC(){const diff=new Date('2026-04-30T00:00:00')-new Date();if(diff>0){document.getElementById('days').textContent=Math.floor(diff/86400000);document.getElementById('hours').textContent=Math.floor((diff%86400000)/3600000);document.getElementById('minutes').textContent=Math.floor((diff%3600000)/60000);document.getElementById('seconds').textContent=Math.floor((diff%60000)/1000)}else['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='🎉')}
         setInterval(uC,1000);uC();
 
-        // ============ TOAST ============
+        // Toast
         function showToast(msg,sub){
-            const t=document.getElementById('easterToast');
             document.getElementById('toastMsg').textContent=msg;
             document.getElementById('toastSub').textContent=sub||'';
+            const t=document.getElementById('easterToast');
             t.classList.add('show');
             setTimeout(()=>t.classList.remove('show'),2500);
         }
 
-        // ============ 7 QUẢ TRỨNG VÀNG ============
+        // ============ 7 QUẢ TRỨNG ẨN ============
         let foundEggs=0;
         const totalEggs=7;
 
@@ -600,12 +577,12 @@
                 const ctx=new(window.AudioContext||window.webkitAudioContext)();
                 const o=ctx.createOscillator(),g=ctx.createGain();
                 o.type='sine';o.frequency.setValueAtTime(800,ctx.currentTime);o.frequency.linearRampToValueAtTime(1200,ctx.currentTime+0.15);
-                g.gain.setValueAtTime(0.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.3);
+                g.gain.setValueAtTime(0.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.3);
                 o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime);o.stop(ctx.currentTime+0.3);
             }catch(e){}
         }
 
-        document.querySelectorAll('.golden-egg').forEach(egg=>{
+        document.querySelectorAll('.hidden-egg').forEach(egg=>{
             egg.addEventListener('click',function(e){
                 e.preventDefault();e.stopPropagation();
                 if(this.classList.contains('found'))return;
@@ -614,9 +591,11 @@
                 document.getElementById('eggCount').textContent=foundEggs;
                 playEggSound();
                 const rect=this.getBoundingClientRect();
-                launch(rect.left+20,rect.top+20);
-                if(foundEggs===3)showToast('🔍 Đã tìm thấy 3/7!','Cố lên! Còn 4 quả nữa...');
-                if(foundEggs===5)showToast('🌟 Sắp xong rồi! 5/7','Chỉ còn 2 quả nữa thôi!');
+                launch(rect.left+10,rect.top+10);
+                
+                if(foundEggs===2)showToast('🔍 Tinh mắt đấy!','Còn 5 quả nữa...');
+                if(foundEggs===4)showToast('👀 Bạn giỏi quá!','4/7 - Cố lên!');
+                if(foundEggs===6)showToast('🌟 Sắp xong! 6/7','Quả cuối cùng ở đâu?');
                 if(foundEggs>=totalEggs)setTimeout(()=>showBlessing(),800);
             });
         });
@@ -625,7 +604,7 @@
             document.getElementById('blessingOverlay').classList.add('show');
             for(let i=0;i<25;i++)setTimeout(()=>launch(Math.random()*innerWidth,Math.random()*innerHeight*0.6),i*80);
             createConfetti();
-            showToast('🎉 TÌM ĐỦ 7 QUẢ!','Lời chúc tốt lành đang chờ bạn!');
+            showToast('🎉 ĐỦ 7 QUẢ!','Lời chúc tốt lành đây!');
         }
 
         function closeBlessing(){
@@ -633,7 +612,7 @@
             setTimeout(()=>{
                 foundEggs=0;
                 document.getElementById('eggCount').textContent='0';
-                document.querySelectorAll('.golden-egg').forEach(egg=>egg.classList.remove('found'));
+                document.querySelectorAll('.hidden-egg').forEach(egg=>egg.classList.remove('found'));
             },500);
         }
 
@@ -649,13 +628,12 @@
         }
 
         // ============ SECRET EASTER EGGS ============
-        // Gõ phím
         let typed='';
         document.addEventListener('keydown',e=>{
             typed+=e.key.toLowerCase();
             if(typed.includes('trungvang')){
-                document.querySelectorAll('.golden-egg:not(.found)').forEach((egg,i)=>setTimeout(()=>egg.click(),i*200));
-                showToast('🥚 TỰ ĐỘNG TÌM TRỨNG!','Đang thu thập tất cả trứng vàng...');
+                document.querySelectorAll('.hidden-egg:not(.found)').forEach((egg,i)=>setTimeout(()=>egg.click(),i*300));
+                showToast('🥚 TỰ ĐỘNG SĂN TRỨNG!','Đang thu thập...');
                 typed='';
             }
             if(typed.includes('vietnam')){
@@ -663,63 +641,22 @@
                 for(let i=0;i<15;i++)setTimeout(()=>launch(Math.random()*innerWidth,Math.random()*innerHeight*0.5),i*80);
                 typed='';
             }
-            if(typed.includes('30thang4')){
-                showToast('🎉 30/4 GIẢI PHÓNG!','Non sông liền một dải!');
-                for(let i=0;i<20;i++)setTimeout(()=>launch(Math.random()*innerWidth,Math.random()*innerHeight*0.5),i*60);
-                typed='';
-            }
             if(typed.length>25)typed=typed.slice(-15);
-            // Hiện hint
-            if(typed.includes('egg')||typed.includes('trung'))document.getElementById('secretHint').classList.add('show');
-            setTimeout(()=>document.getElementById('secretHint').classList.remove('show'),5000);
         });
 
-        // Chạm 5 lần
-        let tapCount=0,tapTimer;
+        // Click thường bắn pháo hoa
         document.addEventListener('click',e=>{
-            if(e.target.closest('.golden-egg')||e.target.closest('a')||e.target.closest('button'))return;
-            tapCount++;
-            clearTimeout(tapTimer);
-            tapTimer=setTimeout(()=>{tapCount=0},1500);
-            if(tapCount===5){
-                showToast('👆 BÍ MẬT CHẠM!','Pháo hoa đặc biệt!');
-                for(let i=0;i<18;i++)setTimeout(()=>launch(Math.random()*innerWidth,Math.random()*innerHeight*0.5),i*70);
-                tapCount=0;
-            }
-            if(tapCount<5)for(let i=0;i<3;i++)setTimeout(()=>launch(e.clientX+(Math.random()-0.5)*40,e.clientY+(Math.random()-0.5)*40),i*60);
-        });
-
-        // Vuốt hình sao
-        let touchPath=[];
-        document.addEventListener('touchstart',e=>{touchPath=[{x:e.touches[0].clientX,y:e.touches[0].clientY}]});
-        document.addEventListener('touchmove',e=>{if(touchPath.length<50)touchPath.push({x:e.touches[0].clientX,y:e.touches[0].clientY})});
-        document.addEventListener('touchend',()=>{
-            if(touchPath.length<10)return;
-            let changes=0,prev=null;
-            for(let i=5;i<touchPath.length;i+=3){
-                const dx=touchPath[i].x-touchPath[i-5].x,dy=touchPath[i].y-touchPath[i-5].y;
-                const dir=Math.abs(dx)>Math.abs(dy)?'h':'v';
-                if(prev&&dir!==prev)changes++;
-                prev=dir;
-            }
-            if(changes>=4){
-                showToast('⭐ NGÔI SAO!','Bạn đã vẽ hình ngôi sao!');
-                const cx=touchPath[Math.floor(touchPath.length/2)].x,cy=touchPath[Math.floor(touchPath.length/2)].y;
-                for(let i=0;i<5;i++){const angle=(i*Math.PI*2)/5-Math.PI/2;setTimeout(()=>launch(cx+Math.cos(angle)*120,cy+Math.sin(angle)*120),i*150)}
-            }
-            touchPath=[];
+            if(e.target.closest('.hidden-egg')||e.target.closest('a')||e.target.closest('button'))return;
+            for(let i=0;i<3;i++)setTimeout(()=>launch(e.clientX+(Math.random()-0.5)*40,e.clientY+(Math.random()-0.5)*40),i*60);
         });
 
         // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})}));
 
         console.log(`
-        ⭐🇻🇳⭐ FULL VERSION ⭐🇻🇳⭐
-        🥚 7 QUẢ TRỨNG VÀNG - Tìm đủ để nhận lời chúc!
-        ⌨️ Gõ "trungvang" - Tự động tìm trứng
-        ⌨️ Gõ "vietnam" hoặc "30thang4" - Pháo hoa
-        👆 Chạm 5 lần - Bí mật
-        📱 Vuốt hình sao - Siêu bí mật
+        🥚 7 QUẢ TRỨNG VÀNG ẨN TRONG CONTENT
+        🔍 Mẹo: Tìm trong các section, góc khuất...
+        ⌨️ Gõ "trungvang" để tự động tìm!
         `);
     </script>
 </body>
